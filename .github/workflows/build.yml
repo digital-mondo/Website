@@ -22,7 +22,7 @@ jobs:
         run: |
           if [ -f patches/apply.sh ]; then
             bash patches/apply.sh
-            git rm -rq patches
+            git rm -rqf patches
           fi
       - name: Fetch headline font (Fraunces, OFL)
         run: |
