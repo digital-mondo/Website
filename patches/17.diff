@@ -1,6 +1,0 @@
-diff --git a/src/resources.html b/src/resources.html
-index 754d523..6942d50 100644
---- a/src/resources.html
-+++ b/src/resources.html
-@@ -49 +48,0 @@
--      <a class="tool-card" href="pricing.html#builder"><span class="t-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><h3>Plan builder</h3><p>Pick services and levels and see your monthly or yearly price, with combo savings.</p><span class="t-go">Build my plan →</span></a>

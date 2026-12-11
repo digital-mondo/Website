@@ -1,7 +1,0 @@
-diff --git a/src/book.html b/src/book.html
-index 3c89bfe..12ca9bb 100644
---- a/src/book.html
-+++ b/src/book.html
-@@ -56 +56 @@
--      <div class="bk-alt">Rather start with a written review? <a href="contact.html">Request a free marketing audit</a>, or email <a href="mailto:hello@digitalmondo.com">hello@digitalmondo.com</a>.</div>
-+      <div class="bk-alt">Rather start with a written review? <a href="contact.html">Request a free marketing audit</a>, or email <a href="mailto:hello@digital-mondo.com">hello@digital-mondo.com</a>.</div>

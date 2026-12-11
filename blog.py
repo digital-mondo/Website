@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 AUTHOR = "Karla"
 
 POSTS = [
-    {"slug": "blog-holiday-marketing-checklist", "seo_title": "Holiday marketing checklist for local businesses", "cat": "Seasonal", "date": "2026-11-26",
+    {"slug": "blog-holiday-marketing-checklist", "seo_title": "Small business holiday marketing checklist", "cat": "Seasonal", "date": "2026-11-26",
      "title": "The holiday marketing checklist for local businesses",
      "desc": "Holiday hours, gift cards, posts and follow-ups: a short checklist to make the busiest weeks of the year count.",
      "photo": ("1597730763269-c49ab9f9db0f", "A street strung with glowing lanterns in the evening")},
@@ -18,21 +18,21 @@ POSTS = [
      "title": "Instagram, Facebook or TikTok: where should a local business show up?",
      "desc": "You don't need to be everywhere. How to choose the one or two platforms that fit your customers and your time.",
      "photo": ("1690883793939-f8cca2f28ee0", "A phone screen showing a folder of social media apps")},
-    {"slug": "blog-reply-to-negative-review", "seo_title": "How to reply to a negative review, with templates", "cat": "Reputation", "date": "2026-11-20",
+    {"slug": "blog-reply-to-negative-review", "seo_title": "Negative review replies: steps and templates", "cat": "Reputation", "date": "2026-11-20",
      "title": "How to reply to a negative review (with templates you can copy)",
      "desc": "A calm, five-part reply that protects your reputation, plus ready-to-edit templates for the most common situations.",
      "photo": ("1531058240690-006c446962d8", "A shop owner standing behind the counter of her store")},
     {"slug": "blog-what-to-post", "seo_title": "What to post when you have nothing to post", "cat": "Social media", "date": "2026-11-18",
      "title": "What to post when you have nothing to post: 30 ideas",
-     "desc": "Thirty post ideas for local businesses, grouped so you can fill a month in one sitting.",
+     "desc": "Thirty social media post ideas for local businesses, grouped by theme so you can fill a whole month of posts in one sitting.",
      "photo": ("1544633909-3de7702b9602", "Someone photographing a plate of food with a phone")},
-    {"slug": "blog-google-business-profile-features", "seo_title": "8 Google Business Profile features you're missing", "cat": "Google & Maps", "date": "2026-11-16",
+    {"slug": "blog-google-business-profile-features", "seo_title": "8 Google Business Profile features to use", "cat": "Google & Maps", "date": "2026-11-16",
      "title": "8 Google Business Profile features most local businesses ignore",
      "desc": "Free settings on your Google profile that help you show up for the right searches and turn views into visits.",
      "photo": ("1761850648640-2ee5870ee883", "A main street lined with small local shops")},
     {"slug": "blog-hello-digital-mondo", "cat": "News", "date": "2026-11-14",
      "title": "Hello from Digital Mondo",
-     "desc": "Why I started a one-person marketing agency for local businesses, and what you can expect from this blog.",
+     "desc": "Why I started Digital Mondo, a one-person marketing studio for local businesses, and the practical tips you can expect from this blog.",
      "photo": ("1441015401724-70d16b783f5c", "A laptop and a cup of tea on a wooden table")},
 ]
 

@@ -8,9 +8,9 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(ROOT, "src"), os.path.join(ROOT, "docs")
 
 # Where the site lives. Change both when it moves to its own domain (e.g. https://digitalmondo.com and "/").
-SITE_URL = "https://aeroassistindustries.github.io/Website/"
+SITE_URL = "https://digital-mondo.github.io/Website/"
 SITE_PATH = "/Website/"
-EMAIL = "hello@digitalmondo.com"
+EMAIL = "hello@digital-mondo.com"
 # Social profiles for the footer and search engines. Leave a URL empty until the profile is live:
 # the icon still shows in the footer, and becomes a link as soon as a URL is filled in.
 SOCIAL = [
@@ -28,39 +28,80 @@ ANALYTICS_TOKEN = ""    # Cloudflare Web Analytics token: adds the cookie-free a
 FORM_ENDPOINT = ""
 
 PAGES = {
-    "index.html":         ("Digital Mondo · Your Neighborhood, Seen by the World", "Social media, local SEO, reputation management and websites for local businesses, from $250 a month. One person, real attention, month to month.", "home"),
-    "services.html":      ("Services · Digital Mondo", "Social media management, local SEO, online reputation management and websites for local businesses, each from $250 a month.", "services"),
-    "industries.html":    ("Industries · Digital Mondo", "Marketing for hotels, restaurants, salons, real estate, contractors, dental and wellness practices, retail and local services.", "industries"),
-    "pricing.html":       ("Pricing · Digital Mondo", "Plans from $250 a month, all four services from $595 a month, combos up to 20% off, and 2 months free when you pay yearly.", "pricing"),
-    "about.html":         ("About · Digital Mondo", "Meet Karla, a well-traveled founder bringing a worldly eye to local marketing.", "about"),
-    "faq.html":           ("FAQ · Digital Mondo", "Answers about plans, pricing, contracts, accounts, reporting and how working with Digital Mondo works.", "faq"),
-    "blog.html":          ("Blog · Digital Mondo", "Short, practical marketing tips for local businesses: Google and Maps, social media, reviews, AI search and seasonal ideas.", "resources"),
-    "resources.html":     ("Guides & Free Tools · Digital Mondo", "Plain-English guides to Google reviews, your Google Business Profile, social media, websites and reaching visitors, plus free marketing tools.", "resources"),
-    "health-check.html":  ("Free Marketing Health Check · Digital Mondo", "Sixteen quick questions score your Google, social media, reviews and website, with your three quickest wins and a plan that fits.", "checklist"),
-    "speed-check.html":   ("Free Website Speed Check · Digital Mondo", "Test how fast your website loads on a phone, with Google's scores explained in plain English.", "checklist"),
-    "checklist.html":     ("Google Business Profile Checklist · Digital Mondo", "A free, interactive checklist to see how complete your Google Business Profile is.", "checklist"),
-    "post-planner.html":  ("Free Social Media Post Planner · Digital Mondo", "Pick your type of business and how often you post, and get four weeks of social media post ideas with caption starters. Free.", "resources"),
-    "review-cards.html":  ("Free Review QR Card Maker · Digital Mondo", "Make a printable counter card or business card with a QR code that takes customers straight to your Google review form. Free.", "resources"),
-    "book.html":          ("Book a Free 20-Minute Call · Digital Mondo", "Pick a topic, day and time for a free 20-minute call with Karla about getting more customers from Google, social media and your website.", "contact"),
-    "contact.html":       ("Free Marketing Audit · Digital Mondo", "Request a free marketing audit and website speed check from Digital Mondo.", "contact"),
-    "terms.html":         ("Terms of Service · Digital Mondo", "The terms that apply to using this website and to Digital Mondo's marketing services.", "legal"),
-    "privacy.html":       ("Privacy Policy · Digital Mondo", "How Digital Mondo collects, uses and protects personal information from website visitors, audit requests and clients.", "legal"),
-    "accessibility.html": ("Accessibility · Digital Mondo", "Digital Mondo's commitment to an accessible website, and how to report a barrier.", "legal"),
-    "404.html":           ("Page not found · Digital Mondo", "The page you were looking for isn't here.", "404"),
+    'index.html'          : ('Digital Mondo · Marketing for Local Businesses', 'Social media, local SEO, review management and websites for local businesses. Monthly plans from $400, websites from $499. Month to month, no contract.', 'home'),
+    'services.html'       : ('Local Marketing Services · Digital Mondo', 'Social media management, local SEO, reputation management and websites for small businesses. Every monthly plan includes SEO, reviews and social.', 'services'),
+    'industries.html'     : ('Marketing by Industry for Local Businesses · Digital Mondo', 'Marketing for hotels, restaurants, salons, real estate agents, contractors, dental and wellness practices, retail shops and local service businesses.', 'industries'),
+    'pricing.html'        : ('Pricing: Plans from $400, Websites from $499 · Digital Mondo', 'One monthly marketing plan in three sizes, from $400 a month, with local SEO, reviews and social media together. Websites at a fixed price from $499.', 'pricing'),
+    'about.html'          : ('About Digital Mondo and Founder Karla', 'Meet Karla, the well-traveled founder of Digital Mondo, a one-person marketing studio that helps local businesses get found, chosen and booked.', 'about'),
+    'faq.html'            : ('Marketing FAQ: Plans, Pricing, Contracts · Digital Mondo', "Answers about Digital Mondo's marketing plans, pricing, contracts, account ownership, reporting, and how working together works from the first audit.", 'faq'),
+    'blog.html'           : ('Local Business Marketing Blog · Digital Mondo', 'Short, practical marketing tips for local businesses: Google Business Profile and Maps, social media, reviews, AI search and seasonal ideas.', 'resources'),
+    'resources.html'      : ('Free Marketing Guides and Tools · Digital Mondo', 'Plain-English guides to Google reviews, your Google Business Profile, social media and websites, plus free marketing tools for local businesses.', 'resources'),
+    'health-check.html'   : ('Free Marketing Health Check · Digital Mondo', 'Answer 16 quick questions to score your Google profile, social media, reviews and website, and get your three quickest wins and a plan that fits.', 'checklist'),
+    'speed-check.html'    : ('Free Website Speed Check · Digital Mondo', "Test how fast your website loads on a phone, with Google's performance, accessibility and SEO scores explained in plain English. Free, no sign-up.", 'checklist'),
+    'checklist.html'      : ('Google Business Profile Checklist · Digital Mondo', 'A free, interactive checklist to see how complete your Google Business Profile is, with the settings that help you show up on Google Maps.', 'checklist'),
+    'post-planner.html'   : ('Free Social Media Post Planner · Digital Mondo', 'Pick your type of business and how often you post, and get four weeks of social media post ideas with caption starters. Free, no sign-up.', 'resources'),
+    'review-cards.html'   : ('Free Review QR Card Maker · Digital Mondo', 'Make a printable counter card or business card with a QR code that takes customers straight to your Google review form. Free, no sign-up.', 'resources'),
+    'book.html'           : ('Book a Free 20-Minute Call · Digital Mondo', 'Pick a topic, day and time for a free 20-minute call with Karla about getting more customers from Google, social media and your website.', 'contact'),
+    'contact.html'        : ('Free Marketing Audit for Local Businesses · Digital Mondo', 'Request a free, personalized marketing audit: how you show up on Google and Maps, how you compare with nearby competitors, and your quickest wins.', 'contact'),
+    'terms.html'          : ('Terms of Service · Digital Mondo', "The terms that apply to using this website and to Digital Mondo's marketing plans, websites and other services.", 'legal'),
+    'privacy.html'        : ('Privacy Policy · Digital Mondo', 'How Digital Mondo collects, uses and protects personal information from website visitors, audit requests and clients.', 'legal'),
+    'accessibility.html'  : ('Accessibility · Digital Mondo', "Digital Mondo's commitment to an accessible website, the standards it aims to meet, and how to report a barrier.", 'legal'),
+    '404.html'            : ('Page not found · Digital Mondo', "The page you were looking for isn't here. Try the home page, services, pricing or the free marketing guides.", '404'),
 }
 
 NAV = [("services.html", "Services", "services"), ("industries.html", "Industries", "industries"),
        ("pricing.html", "Pricing", "pricing"), ("resources.html", "Resources", "resources"), ("about.html", "About", "about")]
 
 SCHEMA = {
-    "@context": "https://schema.org", "@type": "ProfessionalService", "name": "Digital Mondo",
-    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/logo.svg", "image": SITE_URL + "assets/og-image.png",
+    "@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE_URL + "#org", "name": "Digital Mondo",
+    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/apple-touch-icon.png", "image": SITE_URL + "assets/og-image.png",
+    "slogan": "Your neighborhood, seen by the world.",
     "description": "Social media, local SEO, reputation management and websites for local businesses.",
-    "priceRange": "$250–$1,500 per month", "founder": {"@type": "Person", "name": "Karla"},
+    "priceRange": "$400–$1,499 per month", "founder": {"@type": "Person", "name": "Karla"},
     "areaServed": "US",
     **({"sameAs": [u for _, u in SOCIAL if u]} if any(u for _, u in SOCIAL) else {}),
-    "makesOffer": [{"@type": "Offer", "name": p["name"], "priceSpecification": {"@type": "UnitPriceSpecification", "price": p["tiers"][0]["price"], "priceCurrency": "USD", "unitText": "MONTH"}} for p in plans.PLANS],
+    "makesOffer": [{"@type": "Offer", "name": p["name"] + " plan", "priceSpecification": {"@type": "UnitPriceSpecification", "price": p["price"], "priceCurrency": "USD", "unitText": "MONTH"}} for p in plans.PLANS]
+                  + [{"@type": "Offer", "name": s["name"], "price": s["price"], "priceCurrency": "USD"} for s in plans.SITES],
 }
+
+ORG = {"@type": "Organization", "@id": SITE_URL + "#org", "name": "Digital Mondo", "url": SITE_URL,
+       "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/apple-touch-icon.png"}}
+WEBSITE = {"@context": "https://schema.org", "@type": "WebSite", "@id": SITE_URL + "#website", "url": SITE_URL,
+           "name": "Digital Mondo", "inLanguage": "en-US", "publisher": {"@id": SITE_URL + "#org"}}
+
+# Structured data for pages that have none of their own: page type, breadcrumbs, and tools as free web apps.
+PAGE_TYPE = {"about.html": "AboutPage", "contact.html": "ContactPage", "book.html": "ContactPage", "faq.html": "FAQPage",
+             "services.html": "CollectionPage", "industries.html": "CollectionPage", "resources.html": "CollectionPage", "blog.html": "CollectionPage"}
+TOOLS = ("health-check.html", "speed-check.html", "checklist.html", "post-planner.html", "review-cards.html")
+PARENT = {"health-check.html": ("Resources", "resources.html"), "speed-check.html": ("Resources", "resources.html"),
+          "checklist.html": ("Resources", "resources.html"), "post-planner.html": ("Resources", "resources.html"),
+          "review-cards.html": ("Resources", "resources.html"), "book.html": ("Contact", "contact.html")}
+
+
+def crumbs_ld(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE_URL + u} for i, (n, u) in enumerate(items)]}
+
+
+def page_ld(fname, title, desc):
+    """WebPage + breadcrumbs for core pages (index, blog, guides, services and industries have their own)."""
+    url = SITE_URL + fname
+    name = title.split(" · ")[0]
+    page = {"@context": "https://schema.org", "@type": PAGE_TYPE.get(fname, "WebPage"), "@id": url + "#webpage", "url": url,
+            "name": name, "description": desc, "inLanguage": "en-US",
+            "isPartOf": {"@id": SITE_URL + "#website"}, "publisher": {"@id": SITE_URL + "#org"}}
+    if fname == "about.html":
+        page["mainEntity"] = {"@type": "Person", "name": "Karla", "jobTitle": "Founder", "worksFor": {"@id": SITE_URL + "#org"}}
+    if fname == "faq.html":
+        page.pop("@type"); page["@type"] = "WebPage"
+    trail = [("Home", "")] + ([PARENT[fname]] if fname in PARENT else []) + [(name, fname)]
+    out = ld(page) + ld(crumbs_ld(trail))
+    if fname in TOOLS:
+        out += ld({"@context": "https://schema.org", "@type": "WebApplication", "name": name, "url": url, "description": desc,
+                   "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": True,
+                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": SITE_URL + "#org"}})
+    return out
+
 
 def ver(name):
     return hashlib.md5(open(os.path.join(ROOT, name), "rb").read()).hexdigest()[:8]
@@ -72,8 +113,10 @@ def ld(obj):
 def head(fname, title, desc, style, active, extra_ld="", og_image=None):
     canon = SITE_URL + ("" if fname == "index.html" else fname)
     base = f'<base href="{SITE_PATH}">\n' if active == "404" else ""
-    robots = '<meta name="robots" content="noindex">\n' if active == "404" else ""
-    schema = (ld(SCHEMA) if fname == "index.html" else "") + extra_ld
+    robots = '<meta name="robots" content="noindex">\n' if active == "404" else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
+    schema = (ld(SCHEMA) + ld(WEBSITE) if fname == "index.html" else "") + extra_ld
+    img_url = og_image or SITE_URL + "assets/og-image.png"
+    img_alt = "Digital Mondo: marketing for local businesses" if not og_image else title.split(" · ")[0]
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -82,7 +125,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 {base}<title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#16181c">
+<meta name="theme-color" content="#0b1020">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -94,12 +137,17 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{og_image or SITE_URL + 'assets/og-image.png'}">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="{img_url}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{esc(img_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
-<meta name="twitter:image" content="{og_image or SITE_URL + 'assets/og-image.png'}">
-{schema}<link rel="preload" href="assets/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:image" content="{img_url}">
+<meta name="twitter:image:alt" content="{esc(img_alt)}">
+{schema}
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={ver('style.css')}">
 <script>document.documentElement.classList.add('js')</script>
@@ -153,14 +201,14 @@ SOCIAL_ICONS = {
 
 
 def social_html():
+    # Only profiles with a URL are shown: icons that go nowhere look broken to visitors.
     out = []
     for name, url in SOCIAL:
+        if not url:
+            continue
         svg = f'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{SOCIAL_ICONS[name]}</svg>'
-        if url:
-            out.append(f'<li><a class="soc" href="{url}" target="_blank" rel="noopener me" aria-label="Digital Mondo on {name}" title="{name}">{svg}</a></li>')
-        else:
-            out.append(f'<li><span class="soc" role="img" aria-label="{name}" title="{name}">{svg}</span></li>')
-    return f'<ul class="f-social" aria-label="Digital Mondo on social media">{"".join(out)}</ul>'
+        out.append(f'<li><a class="soc" href="{url}" target="_blank" rel="noopener me" aria-label="Digital Mondo on {name}" title="{name}">{svg}</a></li>')
+    return f'<ul class="f-social" aria-label="Digital Mondo on social media">{"".join(out)}</ul>' if out else ""
 
 
 BOOKING_BTN = '<a class="btn ghost book-btn" href="book.html">Book a free 20-minute call</a>'
@@ -172,7 +220,7 @@ FOOTER = f"""<footer>
   <div class="wrap">
     <div class="f-brand">
       <a class="logo" href="index.html"><img src="assets/logo-reversed.svg" alt="Digital Mondo" width="196" height="63"></a>
-      <p class="f-tag">Your neighborhood, seen by the world. Social media, local SEO, reputation and websites for small businesses, from $250 a month.</p>
+      <p class="f-tag">Your neighborhood, seen by the world. Social media, local SEO, reputation and websites for small businesses. Plans from $400 a month.</p>
       <a class="f-mail" href="mailto:{EMAIL}">{EMAIL}</a>
       __SOCIAL__
       <a class="btn f-cta" href="contact.html">Get a free marketing audit</a>
@@ -187,7 +235,7 @@ FOOTER = f"""<footer>
     </div>
     <div>
       <h2 class="fh">Resources</h2>
-      <ul><li><a href="health-check.html">Marketing health check</a></li><li><a href="blog.html">Blog</a></li><li><a href="resources.html">Guides</a></li><li><a href="resources.html#tools">All free tools</a></li><li><a href="pricing.html#builder">Plan builder</a></li></ul>
+      <ul><li><a href="health-check.html">Marketing health check</a></li><li><a href="blog.html">Blog</a></li><li><a href="resources.html">Guides</a></li><li><a href="resources.html#tools">All free tools</a></li><li><a href="speed-check.html">Website speed check</a></li></ul>
     </div>
     <div class="f-notice">All company names, brands, logos and trademarks shown on this site, including Google, Instagram, Facebook, TikTok, YouTube, LinkedIn, Yelp and others, are the property of their respective owners. They are used for identification and reference purposes only and do not imply any affiliation with, sponsorship by or endorsement from the trademark holders. Digital Mondo LLC is an independent marketing agency.</div>
     <div class="legal"><span>© 2026 Digital Mondo LLC. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></span></div>
@@ -203,7 +251,7 @@ __ANALYTICS__
 def img(m):
     """{{img:PHOTO-ID:WIDTH:alt text}} -> responsive Unsplash image"""
     pid, w, alt = m.group(1), int(m.group(2)), m.group(3)
-    base = f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&q=75"
+    base = f"https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&q=85"
     return (f'<img src="{base}&w={w}" srcset="{base}&w={w//2} {w//2}w, {base}&w={w} {w}w, {base}&w={int(w*1.6)} {int(w*1.6)}w" '
             f'sizes="(max-width: 700px) 100vw, {w}px" alt="{alt}" loading="lazy" decoding="async">')
 
@@ -272,7 +320,7 @@ def guide_ld(g):
            "datePublished": g["date"], "dateModified": g["date"], "mainEntityOfPage": url,
            "image": f'https://images.unsplash.com/photo-{g["photo"][0]}?auto=format&fit=crop&w=1200&q=75',
            "author": {"@type": "Person", "name": guides.AUTHOR, "url": SITE_URL + "about.html"},
-           "publisher": {"@type": "Organization", "name": "Digital Mondo", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/apple-touch-icon.png"}}}
+           "publisher": ORG}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
         {"@type": "ListItem", "position": 2, "name": "Guides", "item": SITE_URL + "resources.html"},
@@ -280,7 +328,7 @@ def guide_ld(g):
     return ld(art) + ld(crumbs)
 
 
-PLAN_PRICES = json.dumps({p["id"]: dict(zip(plans.TIERS, [t["price"] for t in p["tiers"]])) for p in plans.PLANS}, separators=(",", ":"))
+PLAN_PRICES = plans.plans_json()
 
 
 def nice_date(d):
@@ -293,7 +341,7 @@ NEWSLETTER = """<div class="news-box">
   <form class="news-form" novalidate>
     <label class="sr-only" for="__ID__">Your email</label>
     <input id="__ID__" type="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" required>
-    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" aria-label="Leave this empty">
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" role="status" aria-live="polite"></p>
   </form>
@@ -413,7 +461,7 @@ def blog_ld(p):
            "articleSection": p["cat"],
            "image": f'https://images.unsplash.com/photo-{p["photo"][0]}?auto=format&fit=crop&w=1200&q=75',
            "author": {"@type": "Person", "name": blog.AUTHOR, "url": SITE_URL + "about.html"},
-           "publisher": {"@type": "Organization", "name": "Digital Mondo", "logo": {"@type": "ImageObject", "url": SITE_URL + "assets/apple-touch-icon.png"}}}
+           "publisher": ORG}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
         {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE_URL + "blog.html"},
@@ -436,19 +484,29 @@ def faq_ld(body):
         {"@type": "Question", "name": strip(q), "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in qa]})
 
 
+KEY = {"social": "smm", "seo": "seo", "reviews": "orm", "web": "web"}
+
+
 def service_page(sp):
     others = [o for o in service_pages.PAGES if o["id"] != sp["id"]]
     inc = "".join(f'<div class="card"><h3>{esc(h)}</h3><ul class="ticks">' + "".join(f"<li>{esc(x)}</li>" for x in items) + "</ul></div>" for h, items in sp["included"])
     steps = "".join(f'<li class="reveal" style="--d:{i*.08:.2f}s"><span class="sp-n">0{i+1}</span><h3>{esc(h)}</h3><p>{esc(t)}</p></li>' for i, (h, t) in enumerate(sp["steps"]))
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in sp["faqs"])
     where = "".join(f'<span class="chip">{esc(w)}</span>' for w in sp["where"])
-    low = plans.BY_ID[sp["id"]]["tiers"][0]["price"]
+    key = KEY[sp["id"]]
+    hero_btn = f"See websites from ${plans.SITE_LOW:,}" if key == "web" else f"See plans from ${plans.LOW}/mo"
     g = guides.BY_SLUG.get(sp["guide"]) if sp["guide"] else None
     guide = (f'<a class="sp-guide reveal" href="{g["slug"]}.html"><div class="ph">{{{{img:{g["photo"][0]}:480:{g["photo"][1]}}}}}</div>'
              f'<div><span class="g-tag">Free guide · {g["minutes"]} min read</span><h3>{esc(g["title"])}</h3><p>{esc(g["desc"])}</p><span class="g-go">Read the guide →</span></div></a>') if g else \
             ('<a class="sp-guide reveal" href="speed-check.html"><div class="ph">{{img:1460925895917-afdab827c52f:480:A laptop showing website analytics charts}}</div>'
              '<div><span class="g-tag">Free tool</span><h3>Check your website speed</h3><p>See how fast your site loads on a phone, scored by Google, in under a minute.</p><span class="g-go">Run the speed check →</span></div></a>')
-    more = "".join(f'<a class="sp-other" href="{o["file"]}"><span class="g-tag">{o["tag"]}</span><b>{esc(o["short"])}</b><span class="g-go">From ${plans.BY_ID[o["id"]]["tiers"][0]["price"]}/mo →</span></a>' for o in others)
+    more = "".join(f'<a class="sp-other" href="{o["file"]}"><span class="g-tag">{o["tag"]}</span><b>{esc(o["short"])}</b><span class="g-go">{f"From ${plans.SITE_LOW:,} one time" if o["id"] == "web" else f"In every plan, from ${plans.LOW}/mo"} →</span></a>' for o in others)
+    if key == "web":
+        plans_head = ('<div><div class="eyebrow">Websites</div><h2 class="h2">One price. No monthly fee.</h2></div>'
+                      '<p class="intro">Every website has a fixed one-time price. Your domain and hosting stay in your name. <a href="pricing.html">Compare all plans →</a></p>')
+    else:
+        plans_head = (f'<div><div class="eyebrow">Plans</div><h2 class="h2">In every monthly plan.</h2></div>'
+                      f'<p class="intro">{esc(sp["short"])} comes in every plan, together with the other two services. Month to month, no setup fee. <a href="pricing.html">Compare all plans →</a></p>')
     return f"""<header class="page-head split sp-head">
   <div class="wrap">
     <div>
@@ -456,7 +514,7 @@ def service_page(sp):
       <div class="eyebrow rise">{esc(sp["short"])}</div>
       <h1 class="rise" style="--d:.1s">{esc(sp["h1"])}</h1>
       <p class="intro rise" style="--d:.2s">{esc(sp["intro"])}</p>
-      <div class="hero-cta rise" style="--d:.3s"><a class="btn" href="#plans">See plans from ${low}/mo</a><a class="btn ghost" href="contact.html">Get a free audit</a></div>
+      <div class="hero-cta rise" style="--d:.3s"><a class="btn" href="#plans">{hero_btn}</a><a class="btn ghost" href="contact.html">Get a free audit</a></div>
       <div class="where rise" style="--d:.35s">{where}</div>
     </div>
     <div class="ph rise" style="--d:.25s">{{{{img:{sp["photo"][0]}:700:{sp["photo"][1]}}}}}</div>
@@ -476,8 +534,8 @@ def service_page(sp):
 
 <section class="alt" id="plans">
   <div class="wrap">
-    <div class="sec-head reveal"><div><div class="eyebrow">Plans</div><h2 class="h2">Pick your level.</h2></div><p class="intro">Month to month, no setup fees. Pay yearly and get 2 months free, or add another service and save up to 20%. <a href="pricing.html">Compare all plans →</a></p></div>
-    <div class="reveal">{plans.service_plans_html(sp["id"])}</div>
+    <div class="sec-head reveal">{plans_head}</div>
+    <div class="reveal">{plans.service_plans_html(key)}</div>
   </div>
 </section>
 
@@ -509,13 +567,17 @@ def service_page(sp):
 
 def service_ld(sp):
     url = SITE_URL + sp["file"]
-    tiers = plans.BY_ID[sp["id"]]["tiers"]
+    key = KEY[sp["id"]]
+    if key == "web":
+        offers = [{"@type": "Offer", "name": x["name"], "price": str(x["price"]), "priceCurrency": "USD"} for x in plans.SITES]
+    else:
+        offers = [{"@type": "Offer", "name": x["name"] + " plan", "price": str(x["price"]), "priceCurrency": "USD",
+                   "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(x["price"]), "priceCurrency": "USD", "unitText": "MONTH"}}
+                  for x in plans.PLANS]
     svc = {"@context": "https://schema.org", "@type": "Service", "name": sp["title"], "description": sp["desc"], "url": url,
-           "provider": {"@type": "Organization", "name": "Digital Mondo", "url": SITE_URL},
+           "provider": {"@id": SITE_URL + "#org"},
            "areaServed": "US",
-           "offers": [{"@type": "Offer", "name": t, "price": str(tier["price"]), "priceCurrency": "USD",
-                       "priceSpecification": {"@type": "UnitPriceSpecification", "price": str(tier["price"]), "priceCurrency": "USD", "unitText": "MONTH"}}
-                      for t, tier in zip(plans.TIERS, tiers)]}
+           "offers": offers}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
         {"@type": "ListItem", "position": 2, "name": "Services", "item": SITE_URL + "services.html"},
@@ -524,11 +586,9 @@ def service_ld(sp):
 
 
 def industry_page(ip):
-    combo = [c for c in plans.COMBOS if c["id"] == ip["combo"]][0]
-    pr = plans.combo_prices(combo["services"]); pct = plans.pct_for(len(combo["services"]))
-    svc_names = " + ".join(plans.BY_ID[s]["name"] for s in combo["services"])
-    preset = "pricing.html?plan=" + ",".join(f"{s}-growth" for s in combo["services"]) + "#builder"
-    sp_links = "".join(f'<a class="chip" href="{sp["file"]}">{esc(sp["short"])}</a>' for sp in service_pages.PAGES if sp["id"] in combo["services"])
+    growth = plans.BY_NAME["Growth"]
+    site = plans.SITE_BY_NAME["Business Site"] if ip["combo"] in ("booked", "seen") else None
+    sp_links = "".join(f'<a class="chip" href="{sp["file"]}">{esc(sp["short"])}</a>' for sp in service_pages.PAGES if sp["id"] != "web" or site)
     chall = "".join(f"<li>{esc(x)}</li>" for x in ip["challenges"])
     focus = "".join(f"<li>{esc(x)}</li>" for x in ip["focus"])
     month = "".join(f'<li class="reveal" style="--d:{i*.06:.2f}s"><span class="sp-n">0{i+1}</span><p>{esc(x)}</p></li>' for i, x in enumerate(ip["month"]))
@@ -575,15 +635,15 @@ def industry_page(ip):
     <div class="in-plan reveal">
       <div>
         <div class="eyebrow">Where I'd start</div>
-        <h2 class="h2">{esc(combo["name"])}</h2>
-        <p class="intro">{esc(combo["pitch"])}</p>
+        <h2 class="h2">The Growth plan</h2>
+        <p class="intro">Social media, local SEO and reviews in one monthly plan, at the level most {esc(ip["noun"])} need.{" Pair it with a new website when yours is holding you back." if site else ""}</p>
         <div class="in-svcs">{sp_links}</div>
       </div>
       <div class="in-price">
-        <span class="lbl">{esc(svc_names)}</span>
-        <div class="in-amt">from <b><span class="amt" data-m="{pr[0][1]}">${pr[0][1]:,}</span></b>/month</div>
-        <p>Essentials level, {pct}% off for combining. Growth is <span class="amt" data-m="{pr[1][1]}">${pr[1][1]:,}</span>/month. Every plan is month to month, or pay yearly for 2 months free.</p>
-        <a class="btn" href="{preset}">Open this plan in the builder</a>
+        <span class="lbl">Growth plan · SEO + reviews + social</span>
+        <div class="in-amt"><b>${growth["price"]:,}</b>/month</div>
+        <p>{esc(growth["for"])} Month to month. Basic is ${plans.BY_NAME["Basic"]["price"]:,} and Pro ${plans.BY_NAME["Pro"]["price"]:,} a month.{f' Add a {site["name"]} for ${site["price"]:,} one time.' if site else ""}</p>
+        <a class="btn" href="contact.html" data-label="Growth plan, ${growth["price"]:,}/month">Choose the Growth plan</a>
         <a class="in-all" href="pricing.html">Compare every plan →</a>
       </div>
     </div>
@@ -613,7 +673,7 @@ def industry_ld(ip):
     url = SITE_URL + ip["file"]
     svc = {"@context": "https://schema.org", "@type": "Service", "name": ip["title"], "description": ip["desc"], "url": url,
            "serviceType": "Marketing", "audience": {"@type": "BusinessAudience", "name": ip["name"]},
-           "provider": {"@type": "Organization", "name": "Digital Mondo", "url": SITE_URL}, "areaServed": "US"}
+           "provider": {"@id": SITE_URL + "#org"}, "areaServed": "US"}
     crumbs = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Home", "item": SITE_URL},
         {"@type": "ListItem", "position": 2, "name": "Industries", "item": SITE_URL + "industries.html"},
@@ -639,16 +699,17 @@ for fname, (title, desc, active) in PAGES.items():
     src = blog_page(bp) if bp else blog_index() if fname == "blog.html" else guide_page(gd) if gd else service_page(sp) if sp else industry_page(ipg) if ipg else open(os.path.join(SRC, fname)).read()
     styles = "\n".join(re.findall(r"<style>.*?</style>", src, re.S))
     body = re.sub(r"<style>.*?</style>", "", src, flags=re.S).strip()
-    body = body.replace("{{packages}}", plans.packages_html()).replace("{{packages_home}}", plans.packages_html(table=False)).replace("{{plans}}", plans.tabs_html()).replace("{{builder}}", plans.builder_html()).replace("{{plans_json}}", plans.plans_json())
+    body = body.replace("{{monthly_plans}}", plans.monthly_html()).replace("{{website_plans}}", plans.sites_html()).replace("{{pricing_rules}}", plans.rules_html())
     body = body.replace("{{guide_cards_3}}", guide_cards(limit=3)).replace("{{guide_cards}}", guide_cards()).replace("{{blog_cards_3}}", blog_cards(3)).replace("{{latest_post_url}}", blog.POSTS[0]["slug"] + ".html").replace("{{latest_post_title}}", esc(blog.POSTS[0]["title"])).replace("{{latest_post_desc}}", esc(blog.POSTS[0]["desc"])).replace("{{plan_prices}}", PLAN_PRICES).replace("{{email}}", EMAIL).replace("{{booking}}", BOOKING_BTN).replace("{{booking_calendar}}", BOOKING_CAL)
     body = re.sub(r"\{\{img:([0-9a-f-]+):(\d+):([^}]*)\}\}", img, body)
     # The first photo on a page is usually above the fold: load it right away.
     body = body.replace('loading="lazy" decoding="async"', 'loading="eager" fetchpriority="high" decoding="async"', 1)
-    extra = blog_ld(bp) if bp else blog_index_ld() if fname == "blog.html" else guide_ld(gd) if gd else (service_ld(sp) + faq_ld(body)) if sp else (industry_ld(ipg) + faq_ld(body)) if ipg else (faq_ld(body) if fname in ("faq.html",) else "")
+    extra = blog_ld(bp) if bp else blog_index_ld() if fname == "blog.html" else guide_ld(gd) if gd else (service_ld(sp) + faq_ld(body)) if sp else (industry_ld(ipg) + faq_ld(body)) if ipg else ((page_ld(fname, title, desc) if fname not in ("index.html", "404.html") else "") + (faq_ld(body) if fname in ("faq.html", "pricing.html") else ""))
     mcta = "" if active in ("contact", "legal", "404") else '<aside class="mbar" aria-label="Get started"><a class="btn" href="contact.html">Free audit</a><a class="btn ghost" href="book.html">Book a call</a></aside>\n'
     with open(os.path.join(DIST, fname), "w") as f:
-        ph = (gd or bp or {}).get("photo")
-        og = (f"https://images.unsplash.com/photo-{ph[0]}?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" if ph else None)
+        ph = (gd or bp or sp or ipg or {}).get("photo")
+        ph = ph[0] if isinstance(ph, (tuple, list)) else ph
+        og = (f"https://images.unsplash.com/photo-{ph}?auto=format&amp;fit=crop&amp;w=1200&amp;h=630&amp;q=75" if ph else None)
         f.write(head(fname, title, desc, styles, active, extra, og) + nav("resources" if active in ("guide", "post") else active, fname) + '<main id="main">\n' + body + "\n</main>\n"
                 + FOOTER.replace("__JSV__", ver("site.js")).replace("__MCTA__", mcta).replace("__SOCIAL__", social_html()).replace("__ANALYTICS__", ANALYTICS))
 
@@ -658,10 +719,27 @@ with open(os.path.join(ROOT, "site.js")) as f_in, open(os.path.join(DIST, "site.
 shutil.copytree(os.path.join(ROOT, "assets"), os.path.join(DIST, "assets"), dirs_exist_ok=True)
 
 # Search engines: sitemap and robots
-urls = [SITE_URL + ("" if f == "index.html" else f) for f in PAGES if f != "404.html"]
+# lastmod changes only when a page's content changes (hashes kept in sitemap-dates.json).
+import datetime as _dt
+dates_file = os.path.join(ROOT, "sitemap-dates.json")
+dates = json.load(open(dates_file)) if os.path.exists(dates_file) else {}
+today = _dt.date.today().isoformat()
+def page_hash(f):
+    t = open(os.path.join(DIST, f), encoding="utf-8").read()
+    t = re.sub(r"\?v=[0-9a-f]{8}", "", t)
+    return hashlib.md5(t.encode()).hexdigest()
+entries = []
+for f in PAGES:
+    if f == "404.html":
+        continue
+    h = page_hash(f)
+    if dates.get(f, {}).get("hash") != h:
+        dates[f] = {"hash": h, "date": today}
+    entries.append((SITE_URL + ("" if f == "index.html" else f), dates[f]["date"]))
+json.dump(dates, open(dates_file, "w"), indent=1, sort_keys=True)
 with open(os.path.join(DIST, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            + "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+            + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entries) + "</urlset>\n")
 from email.utils import format_datetime
 from datetime import datetime, timezone
 def rfc(d): return format_datetime(datetime.fromisoformat(d).replace(hour=9, tzinfo=timezone.utc))

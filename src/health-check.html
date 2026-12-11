@@ -137,9 +137,9 @@
         <h2 style="margin-top:12px" id="hcPlanTitle">Your recommended plan.</h2>
         <p id="hcPlanIntro">Based on where you scored lowest. Month to month, cancel any time.</p>
         <ul class="hc-plan" id="hcPlan"></ul>
-        <p class="hc-note" id="hcPlanNote">Combos save 10 to 20%. The plan builder shows your exact price.</p>
+        <p class="hc-note" id="hcPlanNote">Every monthly plan includes local SEO, reviews and social media.</p>
         <div class="hc-acts">
-          <a class="btn" id="hcBuild" href="pricing.html#builder">Open this plan in the builder</a>
+          <a class="btn" id="hcBuild" href="pricing.html">See what's included</a>
           <a class="btn ghost" href="contact.html">Get a free audit</a>
         </div>
         <div class="hc-acts" style="margin-top:10px">
@@ -203,7 +203,8 @@
     });
     return out;
   }
-  function tierFor(pct) { return pct < 50 ? 'Growth' : pct < 75 ? 'Essentials' : null; }
+  function planFor(pct) { return pct < 50 ? 'Growth' : pct < 75 ? 'Basic' : null; }
+  function siteFor(pct) { return pct < 50 ? 'Business Site' : pct < 75 ? 'Starter Site' : null; }
 
   function render() {
     var a = answers(), n = Object.keys(a).length, s = areaScores(a);
@@ -242,16 +243,16 @@
       return '<li><div><b>' + esc(t[0]) + '</b><span>' + esc(t[1]) + '</span><br><a href="' + t[2] + '">' + esc(t[3]) + ' →</a></div></li>';
     }).join('') : '<li><div><b>Keep doing what you are doing</b><span>You answered the top option everywhere. Consistency is the hard part, and you have it.</span></div></li>';
 
-    // Plan: weaker areas get a level, strongest areas none
-    var picks = [], sum = 0;
-    Object.keys(AREAS).forEach(function (id) { var t = tierFor(s[id].pct); if (t) { picks.push([id, t]); sum += PRICES[id][t]; } });
+    // Plan: the weakest of Google, social and reviews sets the plan size; the website score decides on a site
+    var low = Math.min(s.seo.pct, s.social.pct, s.reviews.pct);
+    var plan = planFor(low), site = siteFor(s.web.pct), picks = [];
+    if (plan) picks.push('<li><span><b>' + plan + ' plan</b> · SEO, reviews and social</span><span>' + money(PRICES.plans[plan]) + '/mo</span></li>');
+    if (site) picks.push('<li><span><b>' + site + '</b> · one time</span><span>' + money(PRICES.sites[site]) + '</span></li>');
     var ul = document.getElementById('hcPlan'), build = document.getElementById('hcBuild');
     if (picks.length) {
-      document.getElementById('hcPlanTitle').textContent = picks.length === 1 ? 'One service would cover it.' : 'Your recommended plan.';
-      ul.innerHTML = picks.map(function (p) { return '<li><span><b>' + SERVICE[p[0]] + '</b> · ' + p[1] + '</span><span>' + money(PRICES[p[0]][p[1]]) + '/mo</span></li>'; }).join('')
-        + '<li class="tot"><span>Before combo savings</span><span>' + money(sum) + '/mo</span></li>';
-      document.getElementById('hcPlanNote').textContent = picks.length > 1 ? 'Combining services saves 10 to 20%. The plan builder shows your exact price.' : 'Month to month. The plan builder shows the price with yearly billing too.';
-      build.href = 'pricing.html?plan=' + picks.map(function (p) { return p[0] + '-' + p[1].toLowerCase(); }).join(',') + '#builder';
+      document.getElementById('hcPlanTitle').textContent = 'Your recommended plan.';
+      ul.innerHTML = picks.join('');
+      document.getElementById('hcPlanNote').textContent = plan ? 'Month to month. Every plan includes local SEO, reviews and social media.' : 'A one-time price, with no monthly fee.';
       build.hidden = false;
     } else {
       document.getElementById('hcPlanTitle').textContent = 'You may not need a plan yet.';
@@ -261,7 +262,7 @@
     }
     var body = 'My marketing health check: ' + score + '/100\n\n' + Object.keys(AREAS).map(function (id) { return AREAS[id] + ': ' + s[id].pct + '%'; }).join('\n')
       + '\n\nQuick wins:\n' + wins.map(function (t, i) { return (i + 1) + '. ' + t[0]; }).join('\n')
-      + (picks.length ? '\n\nSuggested plan: ' + picks.map(function (p) { return SERVICE[p[0]] + ' ' + p[1]; }).join(', ') : '')
+      + (plan || site ? '\n\nSuggested: ' + [plan ? plan + ' plan' : '', site || ''].filter(Boolean).join(' + ') : '')
       + '\n\nMy business name:\nBest way to reach me:\n';
     document.getElementById('hcMail').href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Health check results: ' + score + '/100') + '&body=' + encodeURIComponent(body);
   }
