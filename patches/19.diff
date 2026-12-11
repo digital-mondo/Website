@@ -1,0 +1,28 @@
+diff --git a/src/terms.html b/src/terms.html
+index 37e647b..4245484 100644
+--- a/src/terms.html
++++ b/src/terms.html
+@@ -37 +37 @@
+-        <li>Website Growth and Pro plans include a new site with no build fee in exchange for a 12-month term.</li>
++        <li>Websites are a one-time price. Your domain and hosting are paid by you, in your name.</li>
+@@ -49 +49 @@
+-    <p>You may browse this website and use its free tools, such as the plan builder, the Google Business Profile checklist and the website speed check, for your own business purposes. Please don't misuse the site: don't try to disrupt it, gain unauthorized access, scrape it in bulk or use it to send spam.</p>
++    <p>You may browse this website and use its free tools, such as the marketing health check, the Google Business Profile checklist and the website speed check, for your own business purposes. Please don't misuse the site: don't try to disrupt it, gain unauthorized access, scrape it in bulk or use it to send spam.</p>
+@@ -53 +53 @@
+-    <p>Digital Mondo offers social media management, local search engine optimization (SEO), online reputation management and website services, in Essentials, Growth and Pro levels, plus add-ons and one-time projects. The specific deliverables for your plan are those listed on the pricing page at the time you sign up or in your written proposal.</p>
++    <p>Digital Mondo offers monthly plans in Basic, Growth and Pro sizes, each including social media management, local search engine optimization (SEO) and online reputation management. Websites (Starter, Business and Premium Sites) are sold as one-time projects. Add-ons and other one-time projects are quoted separately. The specific deliverables for your plan are those listed on the pricing page at the time you sign up or in your written proposal.</p>
+@@ -59,2 +59 @@
+-      <li><strong>Yearly plans</strong> are billed in advance for 12 months at the price of 10 and renew each year on the same date unless canceled before the renewal date. If you cancel a yearly plan, service continues until the end of the paid year; unused months are not refunded unless stated in writing.</li>
+-      <li><strong>One-time projects</strong> are billed as stated in the proposal, typically 50% to start and 50% on delivery.</li>
++      <li><strong>Websites and other one-time projects</strong> are billed as stated in the proposal, typically 50% to start and 50% on delivery.</li>
+@@ -63,2 +62,2 @@
+-      <li><strong>Discounts</strong> such as combo savings, yearly billing or the founding client rate apply only as stated when offered and do not stack unless stated in writing.</li>
+-      <li><strong>Ad spend, software and third-party costs</strong> (for example, Google or Meta ad budgets, premium plugins or stock media) are paid by you directly or reimbursed, and are not included in plan prices unless stated.</li>
++      <li><strong>Discounts</strong>, if offered, apply only as stated in writing and do not stack unless stated.</li>
++      <li><strong>Ad spend, domain, hosting, software and third-party costs</strong> (for example, Google or Meta ad budgets, your domain name and website hosting, premium plugins or stock media) are paid by you directly or reimbursed, and are not included in plan prices unless stated.</li>
+@@ -71 +70 @@
+-    <p><strong>Website Growth and Pro plans</strong> include a new website with no upfront build fee in exchange for a 12-month minimum term. If you cancel before the 12 months end, the remaining monthly fees for the term, or a buy-out equal to the standard build price stated in your proposal (whichever is lower), become due, and the website is then transferred to you.</p>
++    <p><strong>Websites</strong> are one-time projects with no minimum term. Once the project is paid in full, the website is yours, and your domain and hosting stay in your name.</p>
+@@ -113 +112 @@
+-    <p>Questions about these Terms? Email <a href="mailto:hello@digital-mondo.com">hello@digital-mondo.com</a>.</p>
++    <p>Questions about these Terms? Email <a href="mailto:hello@digital-mondo.com">hello@digital-mondo.com</a>.</p>
