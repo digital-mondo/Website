@@ -815,22 +815,22 @@ footer .legal { padding-right: 64px; }
 
 /* ===== Color and type refresh (Dec 2026) ===== */
 :root {
-  --ink: #10242b; --accent: #2b5f6b; --accent-ink: #1f4851; --sun: #d98a63; --sky: #a9c7cc; --steel: #5b7078;
-  --paper: #f6f8f6; --line: #dde4e1; --muted: #56666b;
-  --metal: linear-gradient(135deg, #f0b594 0%, #d98a63 55%, #b86a45 100%);
-  --metal-dark: linear-gradient(135deg, #1c3a44 0%, #10242b 100%);
-  --metal-text: linear-gradient(100deg, #f0b594 0%, #d98a63 50%, #a9c7cc 100%);
+  --ink: #2a1a1f; --accent: #7a2e3a; --accent-ink: #5c212b; --sun: #c98f7a; --sky: #e0bfb3; --steel: #7a6368;
+  --paper: #fbf7f3; --line: #ece1d9; --muted: #6a575b;
+  --metal: linear-gradient(135deg, #e8b9a6 0%, #c98f7a 55%, #a8675a 100%);
+  --metal-dark: linear-gradient(135deg, #4a2a32 0%, #2a1a1f 100%);
+  --metal-text: linear-gradient(100deg, #e8b9a6 0%, #c98f7a 50%, #e0bfb3 100%);
   --display: "Fraunces", Georgia, "Times New Roman", serif;
   --ui: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 h1, h2, h3, h4, .h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
 .logo, .tier-price, .pkg .price, .card .big, .steps .n, .summary .total b, .cc-price b, .ticker span, .chip-ui b, .tiles-ind .lbl b { font-family: var(--ui); }
-.btn { background: var(--accent); box-shadow: 0 10px 24px -12px rgba(60,130,145,.8); }
+.btn { background: var(--accent); box-shadow: 0 10px 24px -12px rgba(170,70,85,.8); }
 .btn:hover { background: var(--accent-ink); }
 .btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: #fff; }
 .eyebrow::before { background: var(--sun); box-shadow: none; }
-.mark-anim { background-image: linear-gradient(90deg, #d98a63, #b86a45); }
+.mark-anim { background-image: linear-gradient(90deg, #c98f7a, #a8675a); }
 .ticker { background: var(--ink); }
 .ticker span::after { color: var(--sun); }
 .ph { background: #dfe3ee; }
