@@ -27,23 +27,6 @@
 .price-head .facts b { font-family: var(--display); font-size: 24px; color: var(--accent); min-width: 64px; letter-spacing: -0.01em; }
 @media (max-width: 900px) { .price-head .wrap { grid-template-columns: 1fr; } }
 
-.share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 14px; }
-.link-btn { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 14px; font-weight: 600; color: #eceef1; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-.link-btn:hover { color: #fff; }
-.share-msg { min-height: 1.2em; font-size: 13.5px; color: #c9ccd2; text-align: center; margin-top: 6px; word-break: break-all; }
-.print-only { display: none; }
-@media print {
-  body.print-quote main > *:not(#builder-section), body.print-quote .nav, body.print-quote footer, body.print-quote .mbar { display: none !important; }
-  body.print-quote #builder-section > .wrap > *:not(.builder) { display: none !important; }
-  body.print-quote .builder { display: block !important; }
-  body.print-quote .builder-rows, body.print-quote .summary .billing, body.print-quote .summary .fc, body.print-quote .summary .go, body.print-quote .share-row, body.print-quote .share-msg { display: none !important; }
-  body.print-quote .summary { position: static !important; max-width: 5.5in; margin: 0 auto; background: #fff !important; color: #16181c !important; border: 1px solid #bbb; box-shadow: none !important; }
-  body.print-quote .summary * { color: #16181c !important; }
-  body.print-quote .print-only { display: block; font-size: 11px; margin-top: 14px; }
-  body.print-quote .print-head { display: flex; justify-content: space-between; align-items: center; margin: 0 0 18px; padding-bottom: 14px; border-bottom: 1px solid #ddd; }
-  body.print-quote main { padding-top: 0.3in; }
-  body.print-quote section { padding: 0 !important; }
-}
 .extras .card { padding: 28px; }
 .extras h3 { font-size: 22px; margin-bottom: 8px; }
 .xl { list-style: none; padding: 0; margin: 0; }
@@ -52,58 +35,54 @@
 .xl li:first-child { border-top: 0; }
 .xl b { font-size: 16px; color: var(--ink); font-weight: 600; }
 .xl span { color: var(--muted); font-size: 14.5px; }
+.pr-rules { display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 30px; margin-top: 28px; }
+.pr-rules h3 { font-size: 24px; }
+.pr-rules p { color: var(--muted); font-size: 15px; margin-top: 6px; }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rules li { padding-left: 30px; position: relative; font-size: 16px; }
+.rules li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
+@media (max-width: 800px) { .pr-rules { grid-template-columns: 1fr; padding: 22px; } }
 </style>
-
-<div class="offer"><div class="wrap"><b>Founding client offer</b><span>15% off your first 6 months for my first 3 clients.</span><a href="#builder">Build your plan →</a></div></div>
 
 <header class="page-head price-head">
   <div class="wrap">
     <div>
       <div class="eyebrow rise">Pricing</div>
-      <h1 class="rise" style="--d:.1s">Plans from $250 a month.</h1>
-      <p class="intro rise" style="--d:.2s">Buy one service à la carte, pick a ready-made combo, or get all four in one plan from $595 a month. Every plan is month to month, starts with a free audit, and includes a plain-English report every month.</p>
+      <h1 class="rise" style="--d:.1s">Simple pricing.</h1>
+      <p class="intro rise" style="--d:.2s">One monthly plan in three sizes, with local SEO, reviews and social media always together. Plus websites at a fixed one-time price. Every plan starts with a free audit and includes a monthly report.</p>
     </div>
     <div class="facts rise" style="--d:.25s">
       <div class="ph pr-ph">{{img:1609270460854-e8ea8c0b591f:640:Two women looking at a laptop together in a café}}</div>
-      <div><b>4</b>services: social media, local SEO, reputation and websites</div>
-      <div><b>20%</b>off all four services, 15% off three, 10% off two</div>
-      <div><b>2</b>months free when you pay yearly, on any plan or combo</div>
-      <div><b>$0</b>setup fee and no long-term contract on monthly plans</div>
+      <div><b>3</b>services in every plan: local SEO, reviews and social media</div>
+      <div><b>$400</b>a month to start, or $799 for the Growth plan most businesses need</div>
+      <div><b>$499</b>one time for a website, with no monthly fee</div>
+      <div><b>$0</b>setup fee and no long-term contract</div>
     </div>
   </div>
 </header>
 
-<section style="padding-top:8px" id="packages">
-  <div class="wrap reveal">
-    {{packages}}
-    <p class="pk-note" style="margin-top:22px;color:var(--muted);font-size:15px">Prices are per month for one location. Ad spend is paid directly to Google or Meta. The Website Growth and Pro plans include a new site with a 12-month plan instead of an upfront build fee.</p>
+<section style="padding-top:8px" id="plans">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div><div class="eyebrow">Monthly plans</div><h2 class="h2">One plan, three sizes.</h2></div>
+      <p class="intro">Social media, local SEO and reputation management in every plan, because they work best together. Month to month, with 30 days' notice to stop.</p>
+    </div>
+    <div class="reveal">{{monthly_plans}}</div>
+    <p class="pk-note reveal" style="margin-top:22px;color:var(--muted);font-size:15px">Prices are per month for one location. Ad spend is paid directly to Google or Meta.</p>
   </div>
 </section>
 
-<section class="alt" id="builder-section">
+<section class="alt" id="websites">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="eyebrow">Plan builder</div><h2 class="h2">Build your plan.</h2></div>
-      <p class="intro">Want different levels for each service? Tick what you want and choose a level for each. Your total updates as you go, with combo savings included.</p>
+      <div><div class="eyebrow">Websites</div><h2 class="h2">One price. No monthly fee.</h2></div>
+      <p class="intro">A fixed one-time price for a fast, mobile-friendly website. Your domain and hosting stay in your name, so the site is yours.</p>
     </div>
-    <div class="builder reveal" id="builder">
-      {{builder}}
-      <div class="summary" role="region" aria-label="Your plan summary" aria-live="polite">
-        <div class="print-only print-head"><img src="assets/logo.svg" alt="Digital Mondo" width="168" height="45"><span id="bQuoteDate"></span></div>
-        <h3>Your plan</h3>
-        <div class="billing sm" role="group" aria-label="Billing"><button type="button" data-bill="m" aria-pressed="true">Monthly</button><button type="button" data-bill="y" aria-pressed="false">Yearly <span class="free">2 months free</span></button></div>
-        <div class="lines"></div>
-        <label class="fc"><input type="checkbox" id="founding"> I'd like the founding client rate</label>
-        <div class="total"><span>Per month</span><b>$0</b></div>
-        <p class="total-billed"></p>
-        <p class="note"></p>
-        <a class="btn go" href="contact.html">Request this plan with a free audit</a>
-        <div class="share-row"><button type="button" class="link-btn" id="bShare">Copy a link to this plan</button><button type="button" class="link-btn" id="bPrint">Print or save as PDF</button></div>
-        <p class="share-msg" id="bShareMsg" aria-live="polite"></p>
-        <p class="print-only print-foot">Digital Mondo · hello@digitalmondo.com · Prices per month in US dollars. Monthly plans have no setup fee and no long-term contract.</p>
-      </div>
+    <div class="reveal">{{website_plans}}</div>
+    <div class="pr-rules reveal">
+      <div><h3>The only rules</h3><p>No fine print. Just these four.</p></div>
+      {{pricing_rules}}
     </div>
-    {{plans_json}}
   </div>
 </section>
 
@@ -121,10 +100,9 @@
         <label class="cf"><span>Profit margin</span><span class="cf-row"><input type="number" id="v-margin" min="1" max="100" step="1" value="40" inputmode="numeric">%</span></label>
         <label class="cf wide"><span>Compare with a plan</span>
           <select id="v-plan">
-            <option value="250">One service, Essentials · $250/mo</option>
-            <option value="595" selected>All-in-One Starter · $595/mo</option>
-            <option value="650">Social media, Growth · $650/mo</option>
-            <option value="1720">Complete Growth · $1,720/mo</option>
+            <option value="400">Basic · $400/mo</option>
+            <option value="799" selected>Growth · $799/mo</option>
+            <option value="1499">Pro · $1,499/mo</option>
           </select></label>
         <p class="calc-how"><b>How it works:</b> spend per visit × visits a year × years = sales from one customer. Sales × your profit margin = what that customer is really worth. Then we compare it with the monthly plan.</p>
       </div>
@@ -140,44 +118,42 @@
   </div>
 </section>
 
-
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="eyebrow">Extras</div><h2 class="h2">Add-ons and one-time projects.</h2></div>
-      <p class="intro">Quoted after your free audit, so you only pay for what you need.</p>
+      <div><div class="eyebrow">Extras</div><h2 class="h2">Quoted separately.</h2></div>
+      <p class="intro">Anything outside the plans is quoted after your free audit, so you only pay for what you need.</p>
     </div>
     <div class="g2 extras reveal">
       <div class="card"><h3>Add to any plan</h3><ul class="xl">
         <li><b>Ad management</b><span>Google or Meta ads with tracking and monthly tuning</span></li>
         <li><b>Email newsletter</b><span>A monthly email to your customer list</span></li>
-        <li><b>Extra location</b><span>A second shop, clinic or property on any plan</span></li>
+        <li><b>Extra location</b><span>A second shop, clinic or property</span></li>
         <li><b>Content day</b><span>A half-day on site for a month of photos and short videos</span></li>
         <li><b>Printed review cards</b><span>QR cards for your counter or tables</span></li>
         <li><b>Lead follow-up</b><span>Landing pages and instant replies for new inquiries</span></li></ul></div>
       <div class="card"><h3>One-time projects</h3><ul class="xl">
-        <li><b>Website build</b><span>Own your site outright for a one-time fee instead of a Website plan</span></li>
         <li><b>Brand starter kit</b><span>Logo, colors, fonts and post templates</span></li>
         <li><b>Google profile setup</b><span>Claimed, verified and fully built out</span></li>
-        <li><b>Social media refresh</b><span>New bios, highlights, templates and a first month of content</span></li></ul></div>
+        <li><b>Social media refresh</b><span>New bios, highlights, templates and a first month of content</span></li>
+        <li><b>Website updates</b><span>New pages or changes to a site after launch</span></li></ul></div>
     </div>
   </div>
 </section>
 
-<section style="padding-top:0">
+<section>
   <div class="wrap">
     <div class="eyebrow reveal">Billing questions</div>
     <h2 class="h2 reveal" style="margin-bottom:32px">Good to know.</h2>
     <div class="faq reveal">
-      <details><summary>Is there a contract?</summary><p>Monthly plans run month to month with 30 days' notice to stop. The only exception is the Website Growth and Pro plans, which include a new site with no build fee in exchange for a 12-month plan.</p></details>
-      <details><summary>Which plan should I start with?</summary><p>Most local businesses start with Local SEO or Reputation, because that's where nearby customers find and judge you first. Your free audit ends with a clear recommendation and an exact monthly price.</p></details>
-      <details><summary>How do combo savings work?</summary><p>Two services save 10%, three save 15%, and all four save 20%, whether you pick a ready-made combo or build your own with different levels. Combo prices are rounded down to the nearest $5. Founding clients can choose 15% off for their first 6 months instead; the discounts don't stack.</p></details>
-      <details><summary>Is ad spend included?</summary><p>No. Your ad budget is paid directly to Google or Meta from your own account. My fee covers managing the ads.</p></details>
+      <details><summary>Is there a contract?</summary><p>No. Monthly plans run month to month with 30 days' notice to stop. Websites are a one-time price, with no monthly fee.</p></details>
+      <details><summary>Which plan should I start with?</summary><p>Most local businesses do best on Growth. Basic is a good start if you are just getting active online, and Pro suits busy businesses that want everything handled. Your free audit ends with a clear recommendation.</p></details>
+      <details><summary>Can I buy just one service?</summary><p>Every plan includes local SEO, reviews and social media, because customers find you on Google, judge you by your reviews and check your social pages before they visit. Basic is the most affordable way to get all three.</p></details>
+      <details><summary>Is ad spend included?</summary><p>No. Your ad budget is paid directly to Google or Meta from your own account. Ad management is quoted separately.</p></details>
+      <details><summary>What else do I pay for with a website?</summary><p>Your domain and hosting, which are paid by you and kept in your name, so you always own your site. The one-time price covers the design, build and the rounds of changes listed.</p></details>
       <details><summary>Who owns my accounts and content?</summary><p>You do. I work inside accounts in your name, and every post, photo and page I create is yours to keep.</p></details>
-      <details><summary>How does yearly billing work?</summary><p>Pay for a year upfront and you get 12 months for the price of 10, on any plan, combo or the All-in-One packages. Yearly savings stack with combo savings. The founding client rate is for monthly plans. Yearly plans renew each year unless you cancel before the renewal date.</p></details>
-      <details><summary>What's the All-in-One Starter?</summary><p>All four services in one lighter plan for $595 a month: social media on one platform, your Google profile set up and posted to, replies to your reviews, and website hosting and care. It's the lowest price for everything, and you can move up to a Complete plan any month.</p></details>
-      <details><summary>Can I change plans?</summary><p>Yes. Move up, down or add a service at the start of any month.</p></details>
-      <details><summary>How do I pay?</summary><p>You get a monthly invoice you can pay online by card or bank transfer (ACH).</p></details>
+      <details><summary>Can I change plans?</summary><p>Yes. Move up or down at the start of any month.</p></details>
+      <details><summary>How do I pay?</summary><p>You get an invoice you can pay online by card or bank transfer (ACH): monthly for plans, and once for a website.</p></details>
     </div>
   </div>
 </section>
