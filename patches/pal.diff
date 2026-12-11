@@ -1,0 +1,63 @@
+diff --git a/build.py b/build.py
+index 7fe095a..3baca67 100644
+--- a/build.py
++++ b/build.py
+@@ -128 +128 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
+-<meta name="theme-color" content="#0b1020">
++<meta name="theme-color" content="#16181d">
+diff --git a/src/index.html b/src/index.html
+index 0a016d2..f4aaf9c 100644
+--- a/src/index.html
++++ b/src/index.html
+@@ -4 +4 @@
+-  background-image: radial-gradient(700px 480px at 88% 6%, rgba(47,75,255,.6), transparent 62%), radial-gradient(560px 420px at 0% 100%, rgba(255,138,91,.3), transparent 62%), radial-gradient(420px 320px at 52% 0%, rgba(255,181,71,.18), transparent 62%); }
++  background-image: radial-gradient(700px 480px at 88% 6%, rgba(168,130,92,.6), transparent 62%), radial-gradient(560px 420px at 0% 100%, rgba(169,128,90,.3), transparent 62%), radial-gradient(420px 320px at 52% 0%, rgba(201,162,126,.18), transparent 62%); }
+@@ -12,2 +12,2 @@
+-.hero h1 .blue { display: inline; background: linear-gradient(100deg, #8fa5ff, #c9a7ff 55%, #ffb547); -webkit-background-clip: text; background-clip: text; color: transparent; }
+-.hero .sub { font-size: 20px; color: #c3c8dc; max-width: 46ch; margin-top: 26px; }
++.hero h1 .blue { display: inline; background: linear-gradient(100deg, #e3c4a0, #c9a27e 55%, #c9a27e); -webkit-background-clip: text; background-clip: text; color: transparent; }
++.hero .sub { font-size: 20px; color: #c7c9ce; max-width: 46ch; margin-top: 26px; }
+@@ -15,2 +15,2 @@
+-.hero .btn { background: var(--sun); color: var(--ink); box-shadow: 0 14px 30px -14px rgba(255,181,71,.9); }
+-.hero .btn:hover { background: #ffc56e; }
++.hero .btn { background: var(--sun); color: var(--ink); box-shadow: 0 14px 30px -14px rgba(201,162,126,.9); }
++.hero .btn:hover { background: #e3c4a0; }
+@@ -19 +19 @@
+-.hero .assure { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 14.5px; color: #aab1cb; }
++.hero .assure { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 26px; font-size: 14.5px; color: #a9adb5; }
+@@ -46 +46 @@
+-.stats span { color: #aab1cb; font-size: 14.5px; }
++.stats span { color: #a9adb5; font-size: 14.5px; }
+@@ -51 +51 @@
+-.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(95deg, rgba(11,16,32,.94) 8%, rgba(11,16,32,.7) 45%, rgba(47,75,255,.18) 100%); }
++.banner::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(95deg, rgba(22,24,29,.94) 8%, rgba(22,24,29,.7) 45%, rgba(168,130,92,.18) 100%); }
+@@ -55 +55 @@
+-.banner p { color: #c9cee2; font-size: 19px; max-width: 48ch; margin-top: 20px; }
++.banner p { color: #c9cbd0; font-size: 19px; max-width: 48ch; margin-top: 20px; }
+@@ -57 +57 @@
+-.banner .btn:hover { background: #ffc56e; }
++.banner .btn:hover { background: #e3c4a0; }
+@@ -92 +92 @@
+-.steps .n { font-family: var(--ui); background: linear-gradient(135deg, var(--accent), #8a5bff 60%, #ff8a5b); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
++.steps .n { font-family: var(--ui); background: linear-gradient(135deg, var(--accent), #c9a27e 60%, #a9805a); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; }
+diff --git a/style.css b/style.css
+index 3f7a070..c0813ed 100644
+--- a/style.css
++++ b/style.css
+@@ -818,5 +818,5 @@ footer .legal { padding-right: 64px; }
+-  --ink: #0b1020; --accent: #2f4bff; --accent-ink: #1f35d6; --sun: #ffb547; --sky: #9db4ff; --steel: #5a6280;
+-  --paper: #f6f4ef; --line: #e4e1d8; --muted: #565c72;
+-  --metal: linear-gradient(135deg, #ffd27a 0%, #ffb547 55%, #ff8a5b 100%);
+-  --metal-dark: linear-gradient(135deg, #1b2350 0%, #0b1020 100%);
+-  --metal-text: linear-gradient(100deg, #ffd27a 0%, #ff9d6c 50%, #9db4ff 100%);
++  --ink: #16181d; --accent: #8a6a45; --accent-ink: #6f5336; --sun: #c9a27e; --sky: #aeb3bb; --steel: #6b7078;
++  --paper: #faf9f7; --line: #e4e1dc; --muted: #5c6068;
++  --metal: linear-gradient(135deg, #e3c4a0 0%, #c9a27e 55%, #a9805a 100%);
++  --metal-dark: linear-gradient(135deg, #2a2d34 0%, #16181d 100%);
++  --metal-text: linear-gradient(100deg, #e3c4a0 0%, #c9a27e 50%, #aeb3bb 100%);
+@@ -828 +828 @@ h1, h2, h3, h4, .h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.
+-.btn { background: var(--accent); box-shadow: 0 10px 24px -12px rgba(47,75,255,.8); }
++.btn { background: var(--accent); box-shadow: 0 10px 24px -12px rgba(168,130,92,.8); }
+@@ -833 +833 @@ h1, h2, h3, h4, .h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.
+-.mark-anim { background-image: linear-gradient(90deg, #c9a27e, #a9805a); }
+-.mark-anim { background-image: linear-gradient(90deg, #ffb547, #ff8a5b); }
