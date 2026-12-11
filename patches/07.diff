@@ -1,0 +1,37 @@
+diff --git a/style.css b/style.css
+index ff0688e..3f7a070 100644
+--- a/style.css
++++ b/style.css
+@@ -0,0 +1 @@
++@font-face { font-family: "Fraunces"; font-style: normal; font-weight: 600; font-display: swap; src: url(assets/fonts/fraunces-latin-600-normal.woff2) format("woff2"); }
+@@ -807,0 +809,30 @@ span.soc { cursor: default; }
++
++/* QA: comfortable tap targets (WCAG 2.2 target size) */
++.legal-links a, .in-all, .rc-form summary { display: inline-block; min-height: 24px; padding-block: 3px; }
++/* QA: keep the back-to-top button from covering the last footer link */
++footer .legal { padding-right: 64px; }
++
++
++/* ===== Color and type refresh (Dec 2026) ===== */
++:root {
++  --ink: #0b1020; --accent: #2f4bff; --accent-ink: #1f35d6; --sun: #ffb547; --sky: #9db4ff; --steel: #5a6280;
++  --paper: #f6f4ef; --line: #e4e1d8; --muted: #565c72;
++  --metal: linear-gradient(135deg, #ffd27a 0%, #ffb547 55%, #ff8a5b 100%);
++  --metal-dark: linear-gradient(135deg, #1b2350 0%, #0b1020 100%);
++  --metal-text: linear-gradient(100deg, #ffd27a 0%, #ff9d6c 50%, #9db4ff 100%);
++  --display: "Fraunces", Georgia, "Times New Roman", serif;
++  --ui: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
++}
++h1, h2, h3, h4, .h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; }
++.logo, .tier-price, .pkg .price, .card .big, .steps .n, .summary .total b, .cc-price b, .ticker span, .chip-ui b, .tiles-ind .lbl b { font-family: var(--ui); }
++.btn { background: var(--accent); box-shadow: 0 10px 24px -12px rgba(47,75,255,.8); }
++.btn:hover { background: var(--accent-ink); }
++.btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ink); }
++.btn.ghost:hover { background: var(--ink); color: #fff; }
++.eyebrow::before { background: var(--sun); box-shadow: none; }
++.mark-anim { background-image: linear-gradient(90deg, #ffb547, #ff8a5b); }
++.ticker { background: var(--ink); }
++.ticker span::after { color: var(--sun); }
++.ph { background: #dfe3ee; }
++.ph img, .ph:hover img, a:hover .ph img { filter: none; }
++@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 100% { box-shadow: 0 0 0 14px rgba(34,197,94,0); } }

@@ -1,0 +1,7 @@
+diff --git a/src/accessibility.html b/src/accessibility.html
+index aa7d0bd..f6c7935 100644
+--- a/src/accessibility.html
++++ b/src/accessibility.html
+@@ -41 +41 @@
+-    <p>If anything on this site is hard to use, I want to know. Email <a href="mailto:hello@digitalmondo.com">hello@digitalmondo.com</a> with the page and the problem, and I'll reply within 2 business days with a fix or another way to get what you need.</p>
++    <p>If anything on this site is hard to use, I want to know. Email <a href="mailto:hello@digital-mondo.com">hello@digital-mondo.com</a> with the page and the problem, and I'll reply within 2 business days with a fix or another way to get what you need.</p>

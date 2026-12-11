@@ -1,0 +1,10 @@
+diff --git a/src/contact.html b/src/contact.html
+index d779562..3acef61 100644
+--- a/src/contact.html
++++ b/src/contact.html
+@@ -35 +35 @@
+-      <div class="reach"><b>Prefer email?</b><a href="mailto:hello@digitalmondo.com">hello@digitalmondo.com</a></div>
++      <div class="reach"><b>Prefer email?</b><a href="mailto:hello@digital-mondo.com">hello@digital-mondo.com</a></div>
+@@ -56 +56 @@
+-        <select id="c-type" name="type" data-label="Type"><option>Restaurant or café</option><option>Hotel or inn</option><option>Salon or spa</option><option>Real estate</option><option>Contractor or home services</option><option>Dental, medical or wellness</option><option>Retail</option><option>Other</option></select>
++        <select id="c-type" name="type" data-label="Type"><option value="">Choose one</option><option>Restaurant or café</option><option>Hotel or inn</option><option>Salon or spa</option><option>Real estate</option><option>Contractor or home services</option><option>Dental, medical or wellness</option><option>Retail</option><option>Other</option></select>

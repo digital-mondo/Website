@@ -1,0 +1,19 @@
+diff --git a/guides.py b/guides.py
+index b3ace14..d70d1c4 100644
+--- a/guides.py
++++ b/guides.py
+@@ -6,2 +6,2 @@ GUIDES = [
+-     "title": "How to get more Google reviews, the right way",
+-     "desc": "A simple, rule-following system for earning more genuine Google reviews and replying to every one.",
++     "title": "How to get more Google reviews, the right way", "seo_title": "How to get more Google reviews",
++     "desc": "A simple, rule-following system for local businesses to earn more genuine Google reviews, ask at the right moment and reply to every one.",
+@@ -14,2 +14,2 @@ GUIDES = [
+-     "title": "The 20-minute Google Business Profile tune-up",
+-     "desc": "The settings that decide whether you show up on Google Maps, and how to fix each one in an afternoon.",
++     "title": "The 20-minute Google Business Profile tune-up", "seo_title": "Google Business Profile tune-up in 20 minutes",
++     "desc": "The Google Business Profile settings that decide whether you show up on Google Maps, and how to fix each one in an afternoon.",
+@@ -22,2 +22,2 @@ GUIDES = [
+-     "title": "How often should a local business post on social media?", "seo_title": "How often should a local business post on social?",
+-     "desc": "A realistic weekly rhythm, five content ideas that never run dry, and what to measure instead of likes.",
++     "title": "How often should a local business post on social media?", "seo_title": "How often should a local business post?",
++     "desc": "How often a local business should post on social media: a realistic weekly rhythm, five content ideas that never run dry, and what to measure.",
