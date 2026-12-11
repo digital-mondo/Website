@@ -1,0 +1,38 @@
+name: Build site
+on:
+  push:
+    branches: [karlas-agency]
+    paths-ignore: ["docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: karlas-agency
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Apply pending source changes
+        run: |
+          if [ -f patches/apply.sh ]; then
+            bash patches/apply.sh
+            git rm -rq patches
+          fi
+      - name: Fetch headline font (Fraunces, OFL)
+        run: |
+          mkdir -p assets/fonts
+          curl -fsSL --retry 3 -o assets/fonts/fraunces-latin-600-normal.woff2 https://cdn.jsdelivr.net/fontsource/fonts/fraunces@latest/latin-600-normal.woff2 || echo "font download failed, fallback serif will be used"
+      - name: Build
+        run: python3 build.py
+      - name: Commit built site
+        run: |
+          git config user.name "digital-mondo-bot"
+          git config user.email "hello@digital-mondo.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Build site" && git push)
