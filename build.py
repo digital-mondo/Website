@@ -125,7 +125,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 {base}<title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#080d1f">
+<meta name="theme-color" content="#1f2a33">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
