@@ -32,7 +32,7 @@ PAGES = {
     'services.html'       : ('Local Marketing Services · Digital Mondo', 'Social media management, local SEO, reputation management and websites for small businesses. Every monthly plan includes SEO, reviews and social.', 'services'),
     'industries.html'     : ('Marketing by Industry for Local Businesses · Digital Mondo', 'Marketing for hotels, restaurants, salons, real estate agents, contractors, dental and wellness practices, retail shops and local service businesses.', 'industries'),
     'pricing.html'        : ('Pricing: Plans from $400, Websites from $499 · Digital Mondo', 'One monthly marketing plan in three sizes, from $400 a month, with local SEO, reviews and social media together. Websites at a fixed price from $499.', 'pricing'),
-    'about.html'          : ('About Digital Mondo and Founder Karla', 'Meet Karla, the well-traveled founder of Digital Mondo, a one-person marketing studio that helps local businesses get found, chosen and booked.', 'about'),
+    'about.html'          : ('About Digital Mondo and Founder Karla', 'Meet Karla, the founder of Digital Mondo, a one-person marketing studio that helps local businesses get found, chosen and booked.', 'about'),
     'faq.html'            : ('Marketing FAQ: Plans, Pricing, Contracts · Digital Mondo', "Answers about Digital Mondo's marketing plans, pricing, contracts, account ownership, reporting, and how working together works from the first audit.", 'faq'),
     'blog.html'           : ('Local Business Marketing Blog · Digital Mondo', 'Short, practical marketing tips for local businesses: Google Business Profile and Maps, social media, reviews, AI search and seasonal ideas.', 'resources'),
     'resources.html'      : ('Free Marketing Guides and Tools · Digital Mondo', 'Plain-English guides to Google reviews, your Google Business Profile, social media and websites, plus free marketing tools for local businesses.', 'resources'),
@@ -125,7 +125,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 {base}<title>{title}</title>
 <meta name="description" content="{desc}">
 {robots}<link rel="canonical" href="{canon}">
-<meta name="theme-color" content="#2a1a1f">
+<meta name="theme-color" content="#16181d">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
@@ -294,7 +294,7 @@ def guide_page(g):
       <a href="mailto:?subject={quote(g["title"])}&amp;body={quote(SITE_URL + g["slug"] + ".html")}">Email</a>
       <button type="button" class="copy-link" data-url="{SITE_URL + g["slug"] + ".html"}">Copy link</button>
     </div>
-    <div class="g-author"><img src="assets/mondo-mark.svg" alt="" width="56" height="56"><div><b>Written by Karla</b><p>Karla is the founder of Digital Mondo, a one-person marketing agency for local businesses. She has traveled widely and used social media the way people around the world actually use it. <a href="about.html">More about Karla →</a></p></div></div>
+    <div class="g-author"><img src="assets/mondo-mark.svg" alt="" width="56" height="56"><div><b>Written by Karla</b><p>Karla is the founder of Digital Mondo, a one-person marketing agency for local businesses. She takes a worldly view of how people around the world use social media and search to find the places they love. <a href="about.html">More about Karla →</a></p></div></div>
   </div>
 </div>
 </article>
@@ -432,7 +432,7 @@ def blog_page(p):
       <a href="mailto:?subject={quote(p["title"])}&amp;body={quote(url)}">Email</a>
       <button type="button" class="copy-link" data-url="{url}">Copy link</button>
     </div>
-    <div class="g-author"><img src="assets/mondo-mark.svg" alt="" width="56" height="56"><div><b>Written by Karla</b><p>Karla is the founder of Digital Mondo, a one-person marketing agency for local businesses. She has traveled widely and used social media the way people around the world actually use it. <a href="about.html">More about Karla →</a></p></div></div>
+    <div class="g-author"><img src="assets/mondo-mark.svg" alt="" width="56" height="56"><div><b>Written by Karla</b><p>Karla is the founder of Digital Mondo, a one-person marketing agency for local businesses. She takes a worldly view of how people around the world use social media and search to find the places they love. <a href="about.html">More about Karla →</a></p></div></div>
     {pn}
     {news("news-" + p["slug"])}
   </div>
