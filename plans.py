@@ -56,12 +56,28 @@ def money(n):
     return f"${n:,}"
 
 
-def _card(name, price, unit, for_, lines, pop, label, combo=False):
+# Square checkout links (monthly plans are subscriptions, websites are paid in full upfront).
+PAY_PLAN = {
+    "Basic": "https://square.link/u/WXMd0bZX",
+    "Growth": "https://square.link/u/Eo0pDEsE",
+    "Pro": "https://square.link/u/TlUxgQe1",
+}
+PAY_SITE = {
+    "Starter Site": "https://square.link/u/ZcGv83aM",
+    "Business Site": "https://square.link/u/DA4WTkdK",
+    "Premium Site": "https://square.link/u/bfLmIHI5",
+}
+
+
+def _card(name, price, unit, for_, lines, pop, label, combo=False, pay=None, cta=None):
+    href = pay or "contact.html"
+    extra = ' target="_blank" rel="noopener"' if pay else ""
+    text = cta or f"Choose {name}"
     return (f'<article class="tier{" combo" if combo else ""}{" pop" if pop else ""}">'
             f'<div class="tier-top"><span class="tier-name">{escape(name)}</span>{"<span class=badge>Recommended</span>" if pop else ""}</div>'
             f'<div class="tier-price">{money(price)}<small>{unit}</small></div>'
             f'<p class="tier-for">{escape(for_)}</p><ul>{lines}</ul>'
-            f'<a class="btn{"" if pop else " ghost"}" href="contact.html" data-label="{escape(label)}">Choose {escape(name)}</a></article>')
+            f'<a class="btn{"" if pop else " ghost"}" href="{escape(href)}"{extra} data-label="{escape(label)}">{escape(text)}</a></article>')
 
 
 def monthly_html():
@@ -70,7 +86,7 @@ def monthly_html():
     for p in PLANS:
         lines = "".join(f'<li><b>{escape(short)}</b> {escape(p[key])}</li>' for key, short, _ in SERVICES)
         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
-                       f'{p["name"]} plan, {money(p["price"])}/month', combo=True)
+                       f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
     return f'<div class="tiers">{cards}</div>'
 
 
@@ -80,7 +96,7 @@ def sites_html():
     for s in SITES:
         lines = "".join(f"<li>{escape(x)}</li>" for x in s["items"])
         cards += _card(s["name"], s["price"], " one time", s["for"], lines, s.get("popular"),
-                       f'{s["name"]}, {money(s["price"])} one time')
+                       f'{s["name"]}, {money(s["price"])} one time', pay=PAY_SITE[s["name"]], cta="Pay for " + s["name"])
     return f'<div class="tiers">{cards}</div>'
 
 
@@ -100,7 +116,7 @@ def service_plans_html(key):
         lines = (f'<li><b>{escape(short)}</b> {escape(p[key])}</li>'
                  f'<li><b>Also included</b> {escape(" and ".join(o.lower() for o in others))}, plus {escape(p["report"][0].lower() + p["report"][1:])}</li>')
         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
-                       f'{p["name"]} plan, {money(p["price"])}/month', combo=True)
+                       f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
     return f'<div class="tiers">{cards}</div>'
 
 
