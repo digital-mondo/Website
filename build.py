@@ -8,8 +8,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC, DIST = os.path.join(ROOT, "src"), os.path.join(ROOT, "docs")
 
 # Where the site lives. Change both when it moves to its own domain (e.g. https://digitalmondo.com and "/").
-SITE_URL = "https://digital-mondo.github.io/Website/"
-SITE_PATH = "/Website/"
+SITE_URL = "https://digital-mondo.com/"
+SITE_PATH = "/"
 EMAIL = "hello@digital-mondo.com"
 # Social profiles for the footer and search engines. Leave a URL empty until the profile is live:
 # the icon still shows in the footer, and becomes a link as soon as a URL is filled in.
