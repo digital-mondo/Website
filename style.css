@@ -841,3 +841,22 @@ h1, h2, h3, h4, .h2 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.
 .nav-login a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; white-space: nowrap; }
 .nav-login svg { flex: none; }
 @media (max-width: 960px) { .nav-login a { gap: 12px; } .nav-login svg { width: 24px; height: 24px; } }
+
+/* Square checkout pop-up */
+.sqco { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: rgba(22, 24, 29, .6); backdrop-filter: blur(2px); animation: sqco-in .18s ease-out; }
+.sqco-panel { width: min(560px, 100%); height: min(860px, calc(100vh - 48px)); background: #fff; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 30px 80px -20px rgba(0,0,0,.5); }
+.sqco-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px 14px 20px; border-bottom: 1px solid var(--line, #e4e1dc); }
+.sqco-title { display: block; font-size: 16px; color: var(--ink, #16181d); }
+.sqco-sub { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--muted, #5c6068); margin-top: 2px; }
+.sqco-x { width: 40px; height: 40px; border-radius: 999px; border: 0; background: #f3f1ed; color: var(--ink, #16181d); font-size: 26px; line-height: 1; cursor: pointer; }
+.sqco-x:hover { background: #e9e5de; }
+.sqco-x:focus-visible, .sqco-foot a:focus-visible { outline: 2px solid var(--accent, #8a6a45); outline-offset: 2px; }
+.sqco-frame { position: relative; flex: 1; background: #f7f7f7; }
+.sqco-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; opacity: 0; transition: opacity .2s; }
+.sqco.loaded .sqco-frame iframe { opacity: 1; }
+.sqco-load { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted, #5c6068); font-size: 14px; }
+.sqco-foot { padding: 10px 20px; font-size: 13px; color: var(--muted, #5c6068); border-top: 1px solid var(--line, #e4e1dc); text-align: center; }
+.sqco-foot a { color: var(--accent, #8a6a45); font-weight: 600; }
+@keyframes sqco-in { from { opacity: 0; } to { opacity: 1; } }
+@media (max-width: 600px) { .sqco { padding: 0; } .sqco-panel { width: 100%; height: 100%; border-radius: 0; } }
+@media (prefers-reduced-motion: reduce) { .sqco { animation: none; } .sqco-frame iframe { transition: none; } }
