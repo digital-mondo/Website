@@ -16,7 +16,7 @@ EMAIL = "hello@digital-mondo.com"
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/digital.mondo/"),
     ("Facebook", ""),
-    ("LinkedIn", ""),
+    ("LinkedIn", "https://www.linkedin.com/company/digital-mondo/"),
     ("YouTube", ""),
     ("Google Business Profile", ""),
 ]
