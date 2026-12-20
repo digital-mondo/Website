@@ -15,7 +15,7 @@ EMAIL = "hello@digital-mondo.com"
 # the icon still shows in the footer, and becomes a link as soon as a URL is filled in.
 SOCIAL = [
     ("Instagram", "https://www.instagram.com/digital.mondo/"),
-    ("Facebook", ""),
+    ("Facebook", "https://www.facebook.com/profile.php?id=61597314265730"),
     ("LinkedIn", "https://www.linkedin.com/company/digital-mondo/"),
     ("YouTube", ""),
     ("Google Business Profile", ""),
