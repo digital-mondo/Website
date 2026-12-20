@@ -301,57 +301,16 @@
   }
 })();
 
-/* Square checkout in a pop-up: plan buttons open Square's secure checkout on top of the page
-   instead of a new tab. Ctrl/Cmd-click still opens a tab, and the pop-up links to a tab for Apple Pay. */
+/* Square checkout: plan buttons open Square's secure checkout in this same tab (no new window).
+   Square's card fields and Apple Pay refuse to run inside a pop-up frame, so a full page is used.
+   Ctrl/Cmd-click still opens a new tab; the browser Back button returns to this page. */
 (function () {
   var SQUARE = /^https:\/\/(square\.link|checkout\.square\.site|square\.site)\//;
-  var lastFocus = null, box = null;
-  function close() {
-    if (!box) return;
-    box.remove(); box = null;
-    document.documentElement.style.overflow = '';
-    document.removeEventListener('keydown', onKey);
-    if (lastFocus) lastFocus.focus();
-  }
-  function onKey(e) {
-    if (e.key === 'Escape') { e.preventDefault(); close(); }
-    if (e.key === 'Tab' && box) {
-      var f = box.querySelectorAll('button, a, iframe'); var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    }
-  }
-  function open(href, label) {
-    lastFocus = document.activeElement;
-    box = document.createElement('div');
-    box.className = 'sqco';
-    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Checkout');
-    box.innerHTML =
-      '<div class="sqco-panel">' +
-        '<div class="sqco-head"><div><b class="sqco-title"></b><span class="sqco-sub"><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Secure checkout by Square</span></div>' +
-        '<button type="button" class="sqco-x" aria-label="Close checkout">&times;</button></div>' +
-        '<div class="sqco-frame"><div class="sqco-load">Loading secure checkout…</div><iframe title="Square checkout" allow="payment"></iframe></div>' +
-        '<div class="sqco-foot">Paying with Apple Pay? <a target="_blank" rel="noopener">Open checkout in a new tab</a></div>' +
-      '</div>';
-    box.querySelector('.sqco-title').textContent = label || 'Checkout';
-    box.querySelector('.sqco-foot a').href = href;
-    var frame = box.querySelector('iframe');
-    frame.addEventListener('load', function () { box && box.classList.add('loaded'); });
-    frame.src = href;
-    box.querySelector('.sqco-x').addEventListener('click', close);
-    box.querySelector('.sqco-foot a').addEventListener('click', close);
-    box.addEventListener('click', function (e) { if (e.target === box) close(); });
-    document.body.appendChild(box);
-    document.documentElement.style.overflow = 'hidden';
-    document.addEventListener('keydown', onKey);
-    box.querySelector('.sqco-x').focus();
-  }
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a || !SQUARE.test(a.href)) return;
     e.preventDefault();
-    var label = (a.getAttribute('data-label') || a.textContent || '').trim();
-    open(a.href, label);
+    window.location.assign(a.href);
   });
 })();
