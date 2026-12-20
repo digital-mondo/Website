@@ -14,7 +14,7 @@ EMAIL = "hello@digital-mondo.com"
 # Social profiles for the footer and search engines. Leave a URL empty until the profile is live:
 # the icon still shows in the footer, and becomes a link as soon as a URL is filled in.
 SOCIAL = [
-    ("Instagram", ""),
+    ("Instagram", "https://www.instagram.com/digital.mondo/"),
     ("Facebook", ""),
     ("TikTok", ""),
     ("LinkedIn", ""),
