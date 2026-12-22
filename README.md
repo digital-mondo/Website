@@ -1,23 +1,15 @@
-# Karla Digital — website (staging)
+# Digital Mondo website
 
-Static site for Karla Digital, a local digital marketing agency.
-
-## Pages
-- `index.html` — Home
-- `services.html` — All services in detail
-- `industries.html` — Industries served
-- `pricing.html` — Packages, comparison, add-ons, one-time projects
-- `social.html` — Social media content examples (sample brands)
-- `about.html` — About and how we work
-- `checklist.html` — Interactive Google Business Profile checklist
-- `contact.html` — Free marketing audit request
+Static site for Digital Mondo, live at https://digital-mondo.com.
 
 ## Structure
-- `src/` — page content (one file per page)
-- `style.css`, `site.js` — shared styles and scripts
-- `build.py` — wraps each page with the shared nav and footer and writes the finished site to `docs/`
+- `src/` page content (one file per page), with `src/blog/` and `src/guides/`
+- `plans.py` every price and plan, in one place
+- `service_pages.py`, `industry_pages.py`, `blog.py`, `guides.py` content for generated pages
+- `style.css`, `site.js`, `assets/` shared styles, scripts and images
+- `design/share-card.html` source of the link-preview image `assets/share-card.png` (1200x630 screenshot)
+- `build.py` adds the shared menu and footer and writes the finished site to `docs/`
 
-Run `python3 build.py` after editing. GitHub Pages serves the `docs/` folder from the `karlas-agency` branch.
+Run `python3 build.py` after editing. A push to `karlas-agency` rebuilds the site automatically, and GitHub Pages serves `docs/`.
 
-## Before launch
-- Replace the placeholder email `hello@karladigital.com` (in `build.py`, `site.js` and `src/`).
+Do not put client documents or internal notes in this repository: it is public, and everything in `docs/` can be opened by anyone.

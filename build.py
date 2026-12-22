@@ -53,7 +53,7 @@ NAV = [("services.html", "Services", "services"), ("industries.html", "Industrie
 
 SCHEMA = {
     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE_URL + "#org", "name": "Digital Mondo",
-    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/apple-touch-icon.png", "image": SITE_URL + "assets/og-image.png",
+    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/apple-touch-icon.png", "image": SITE_URL + "assets/share-card.png",
     "slogan": "Your neighborhood, seen by the world.",
     "description": "Social media, local SEO, reputation management and websites for local businesses.",
     "priceRange": "$400–$1,499 per month", "founder": {"@type": "Person", "name": "Karla"},
@@ -114,7 +114,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
     base = f'<base href="{SITE_PATH}">\n' if active == "404" else ""
     robots = '<meta name="robots" content="noindex">\n' if active == "404" else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
     schema = (ld(SCHEMA) + ld(WEBSITE) if fname == "index.html" else "") + extra_ld
-    img_url = og_image or SITE_URL + "assets/og-image.png"
+    img_url = og_image or SITE_URL + "assets/share-card.png"
     img_alt = "Digital Mondo: marketing for local businesses" if not og_image else title.split(" · ")[0]
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -148,6 +148,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 <meta name="twitter:image:alt" content="{esc(img_alt)}">
 {schema}
 <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v={ver('style.css')}">
 <script>document.documentElement.classList.add('js')</script>
 {style}
@@ -158,7 +159,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
 
 SUBNAV = [("social-media-management.html", "Social media management", "Posts, Reels and replies"),
           ("local-seo.html", "Local SEO", "Google, Maps and AI search"),
-          ("reputation-management.html", "Reputation management", "More reviews, every one answered"),
+          ("reputation-management.html", "Reputation management", "More reviews, thoughtful replies"),
           ("website-design.html", "Websites", "Fast sites that bring in bookings")]
 
 SUBMENUS = {
@@ -237,7 +238,7 @@ FOOTER = f"""<footer>
       <ul><li><a href="health-check.html">Marketing health check</a></li><li><a href="blog.html">Blog</a></li><li><a href="resources.html">Guides</a></li><li><a href="resources.html#tools">All free tools</a></li><li><a href="speed-check.html">Website speed check</a></li></ul>
     </div>
     <div class="f-notice">All company names, brands, logos and trademarks shown on this site, including Google, Instagram, Facebook, TikTok, YouTube, LinkedIn, Yelp and others, are the property of their respective owners. They are used for identification and reference purposes only and do not imply any affiliation with, sponsorship by or endorsement from the trademark holders. Digital Mondo LLC is an independent marketing agency.</div>
-    <div class="legal"><span>© 2026 Digital Mondo LLC. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></span></div>
+    <div class="legal"><span>© <span class="f-year">2026</span> Digital Mondo LLC. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></span></div>
   </div>
 </footer>
 __MCTA__<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>

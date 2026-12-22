@@ -24,9 +24,9 @@ PLANS = [
      "report": "Monthly report and a 20-minute check-in call"},
     {"name": "Pro", "price": 1499, "for": "Busy businesses that want it all handled.",
      "smm": "3 platforms, 20 posts a month, photos or Reels in any mix, daily comments and DMs, boosted posts managed",
-     "seo": "2 articles a month, local link building, technical fixes, AI search checks",
-     "orm": "Up to 3 locations, reviews shown on your website, quarterly customer sentiment report",
-     "report": "Monthly strategy call"},
+     "seo": "Everything in Growth, plus 2 articles a month, local link building, technical fixes, AI search checks",
+     "orm": "Everything in Growth, up to 3 locations, reviews shown on your website, quarterly customer sentiment report",
+     "report": "Monthly report and a strategy call"},
 ]
 
 # Websites at a fixed one-time price.
@@ -80,6 +80,12 @@ def _card(name, price, unit, for_, lines, pop, label, combo=False, pay=None, cta
             f'<a class="btn{"" if pop else " ghost"}" href="{escape(href)}"{extra} data-label="{escape(label)}">{escape(text)}</a></article>')
 
 
+PAY_NOTE = ('<p class="pay-note">Secure checkout with Square. Choose <b>Subscription</b> there so your plan renews each month. '
+            'By subscribing you agree to the <a href="terms.html">Terms of Service</a>.</p>')
+SITE_NOTE = ('<p class="pay-note">Secure checkout with Square, paid once in full before work starts. '
+             'By paying you agree to the <a href="terms.html">Terms of Service</a>. Not sure yet? <a href="contact.html">Start with a free audit</a>.</p>')
+
+
 def monthly_html():
     """The three monthly plans, each listing social, SEO, reviews and reporting."""
     cards = ""
@@ -87,7 +93,7 @@ def monthly_html():
         lines = "".join(f'<li><b>{escape(short)}</b> {escape(p[key])}</li>' for key, short, _ in SERVICES)
         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
                        f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
-    return f'<div class="tiers">{cards}</div>'
+    return f'<div class="tiers">{cards}</div>' + PAY_NOTE
 
 
 def sites_html():
@@ -97,7 +103,7 @@ def sites_html():
         lines = "".join(f"<li>{escape(x)}</li>" for x in s["items"])
         cards += _card(s["name"], s["price"], " one time", s["for"], lines, s.get("popular"),
                        f'{s["name"]}, {money(s["price"])} one time', pay=PAY_SITE[s["name"]], cta="Pay for " + s["name"])
-    return f'<div class="tiers">{cards}</div>'
+    return f'<div class="tiers">{cards}</div>' + SITE_NOTE
 
 
 def rules_html():
@@ -114,10 +120,10 @@ def service_plans_html(key):
     for p in PLANS:
         others = [s for k, s, _ in SERVICES if k not in (key, "report")]
         lines = (f'<li><b>{escape(short)}</b> {escape(p[key])}</li>'
-                 f'<li><b>Also included</b> {escape(" and ".join(o.lower() for o in others))}, plus {escape(p["report"][0].lower() + p["report"][1:])}</li>')
+                 f'<li><b>Also included</b> {escape(" and ".join(o if o.startswith("Local") else o.lower() for o in others))}, plus {escape(p["report"][0].lower() + p["report"][1:])}</li>')
         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
                        f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
-    return f'<div class="tiers">{cards}</div>'
+    return f'<div class="tiers">{cards}</div>' + PAY_NOTE
 
 
 def plans_json():

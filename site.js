@@ -8,6 +8,9 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add('in'); }); }
 
+  // Copyright year
+  document.querySelectorAll('.f-year').forEach(function (y) { y.textContent = Math.max(2026, new Date().getFullYear()); });
+
   // Mobile menu
   var mb = document.querySelector('.menu-btn'), nl = document.getElementById('navlist'), navEl = document.querySelector('.nav');
   function setMenu(open) {
@@ -56,8 +59,16 @@
       var name = val('name'), biz = val('business'), email = val('email');
       if (!name || !biz || !/^\S+@\S+\.\S+$/.test(email)) {
         msg.textContent = 'Please add your name, business name and a valid email.';
-        msg.classList.add('show'); return;
+        msg.classList.add('show');
+        var first = null;
+        [['name', !name], ['business', !biz], ['email', !/^\S+@\S+\.\S+$/.test(email)]].forEach(function (x) {
+          var el = f.elements[x[0]]; if (!el) return;
+          if (x[1]) { el.setAttribute('aria-invalid', 'true'); first = first || el; } else el.removeAttribute('aria-invalid');
+        });
+        if (first) first.focus();
+        return;
       }
+      ['name', 'business', 'email'].forEach(function (n) { if (f.elements[n]) f.elements[n].removeAttribute('aria-invalid'); });
       if (f.elements._gotcha && f.elements._gotcha.value) return; // a bot filled the hidden field
       var lines = [];
       Array.prototype.forEach.call(f.elements, function (el) {
@@ -111,6 +122,46 @@
       }).catch(function () { draft('That didn’t go through.'); }).then(function () { btn.disabled = false; });
     });
   });
+
+  // ---------- Home: photo slider ----------
+  var hs = document.getElementById('heroSlider');
+  if (hs) {
+    var tr = hs.querySelector('.hs-track'), n = tr.children.length, tog = hs.querySelector('[data-hs=toggle]');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stopped = calm, held = false, seen = true, timer = 0;
+    var at = function () { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); };
+    var to = function (i) {
+      var k = (i + n) % n, left = k * tr.clientWidth;
+      if (calm) { tr.scrollLeft = left; return; }
+      if (k === i) { tr.scrollTo({ left: left, behavior: 'smooth' }); return; }
+      tr.classList.add('dip'); setTimeout(function () { tr.scrollTo({ left: left, behavior: 'instant' }); tr.classList.remove('dip'); }, 350);
+    };
+    var plan = function () { clearInterval(timer); timer = 0; if (!stopped && !held && seen && !document.hidden) timer = setInterval(function () { to(at() + 1); }, 5500); };
+    var stop = function (v) { stopped = v; hs.classList.toggle('paused', v); tog.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); plan(); };
+    hs.querySelector('[data-hs=prev]').addEventListener('click', function () { stop(true); to(at() - 1); });
+    hs.querySelector('[data-hs=next]').addEventListener('click', function () { stop(true); to(at() + 1); });
+    tog.addEventListener('click', function () { stop(!stopped); });
+    tr.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && e.target === tr) { e.preventDefault(); stop(true); to(at() + d); } });
+    ['pointerdown', 'touchstart'].forEach(function (t) { tr.addEventListener(t, function () { stop(true); }, { passive: true }); });
+    hs.addEventListener('mouseenter', function () { held = true; plan(); });
+    hs.addEventListener('mouseleave', function () { held = false; plan(); });
+    hs.addEventListener('focusin', function () { held = true; plan(); });
+    hs.addEventListener('focusout', function () { held = false; plan(); });
+    document.addEventListener('visibilitychange', plan);
+    var rz = 0, cur = 0;
+    tr.addEventListener('scroll', function () { if (!rz) cur = at(); }, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(rz); var keep = cur; rz = setTimeout(function () { tr.scrollLeft = keep * tr.clientWidth; rz = 0; }, 120); });
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }).observe(hs);
+    stop(stopped);
+  }
+
+  // ---------- Home: business types row ----------
+  var car = document.getElementById('typesCar');
+  if (car) {
+    var cb = document.querySelectorAll('[data-car]');
+    var ends = function () { cb[0].disabled = car.scrollLeft < 8; cb[1].disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 8; };
+    cb.forEach(function (b) { b.addEventListener('click', function () { car.scrollBy({ left: +b.dataset.car * Math.max(300, car.clientWidth * 0.6), behavior: 'smooth' }); }); });
+    car.addEventListener('scroll', ends, { passive: true }); window.addEventListener('resize', ends); ends();
+  }
 
   // ---------- Blog: topic filter and search ----------
   var bGrid = document.getElementById('blogGrid');
@@ -179,7 +230,7 @@
   });
 
   // Remember a chosen plan so the audit form can mention it
-  document.querySelectorAll('[data-label]').forEach(function (a) {
+  document.querySelectorAll('a[data-label]').forEach(function (a) {
     a.addEventListener('click', function () { try { sessionStorage.setItem('ka-plan', a.dataset.label); } catch (e) {} });
   });
 
@@ -244,7 +295,7 @@
     var color = function (n) { return n >= 90 ? '#1a8f5a' : n >= 50 ? '#c77700' : '#c2412f'; };
     var ring = function (label, n) {
       var c = 2 * Math.PI * 40, off = c * (1 - n / 100);
-      return '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e6e8e2" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + color(n) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="' + color(n) + '" font-family="Bricolage Grotesque, sans-serif">' + n + '</text></svg><b>' + label + '</b><small>' + (n >= 90 ? 'Good' : n >= 50 ? 'Needs work' : 'Poor') + '</small></div>';
+      return '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e6e8e2" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + color(n) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="' + color(n) + '" font-family="Inter, sans-serif">' + n + '</text></svg><b>' + label + '</b><small>' + (n >= 90 ? 'Good' : n >= 50 ? 'Needs work' : 'Poor') + '</small></div>';
     };
     sf.addEventListener('submit', function (e) {
       e.preventDefault();

@@ -42,6 +42,12 @@
 .rules li { padding-left: 30px; position: relative; font-size: 16px; }
 .rules li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
 @media (max-width: 800px) { .pr-rules { grid-template-columns: 1fr; padding: 22px; } }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 44px 0 0; border-top: 2px solid var(--ink); padding: 0; }
+.steps li { list-style: none; padding: 26px 24px 0 0; }
+.steps .n { font-family: var(--ui); background: linear-gradient(135deg, var(--accent), #c9a27e 60%, #a9805a); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 64px; font-weight: 600; line-height: 1; }
+.steps h3 { font-size: 22px; margin: 14px 0 8px; }
+.steps p { color: var(--muted); font-size: 15.5px; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 22px; column-gap: 16px; } .steps li { padding: 18px 0 0; } .steps .n { font-size: 44px; } }
 </style>
 
 <header class="page-head price-head">
@@ -68,7 +74,7 @@
       <p class="intro">Social media, local SEO and reputation management in every plan, because they work best together. Month to month, with 30 days' notice to stop.</p>
     </div>
     <div class="reveal">{{monthly_plans}}</div>
-    <p class="pk-note reveal" style="margin-top:22px;color:var(--muted);font-size:15px">Prices are per month for one location. At checkout, choose <b>Subscription</b> so your plan renews monthly. Ad spend is paid directly to Google or Meta.</p>
+    <p class="pk-note reveal" style="margin-top:22px;color:var(--muted);font-size:15px">Basic and Growth cover one location, and Pro covers up to three. Ad spend is paid directly to Google or Meta.</p>
   </div>
 </section>
 
@@ -83,6 +89,18 @@
       <div><h3>The only rules</h3><p>No fine print. Just these four.</p></div>
       {{pricing_rules}}
     </div>
+  </div>
+</section>
+
+<section id="next" class="next-sec">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow">After you check out</div><h2 class="h2">What happens next.</h2></div>
+    <ol class="steps">
+      <li class="reveal"><div class="n">01</div><h3>Your receipt</h3><p>Square emails your receipt right away. I get a notice at the same time, so there is nothing to forward.</p></li>
+      <li class="reveal" style="--d:.1s"><div class="n">02</div><h3>A note from me</h3><p>I email you within one business day to set up your kickoff and answer any questions.</p></li>
+      <li class="reveal" style="--d:.2s"><div class="n">03</div><h3>Your client portal</h3><p>You get a private login to approve work, see results and message me in one place.</p></li>
+      <li class="reveal" style="--d:.3s"><div class="n">04</div><h3>Kickoff</h3><p>We cover your goals, customers and voice, and I start on your profiles, calendar or website.</p></li>
+    </ol>
   </div>
 </section>
 
