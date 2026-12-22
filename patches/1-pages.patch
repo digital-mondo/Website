@@ -1,0 +1,598 @@
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 0000000..7a60b85
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,2 @@
++__pycache__/
++*.pyc
+diff --git a/README.md b/README.md
+index ab30f3d..aceb8b3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,23 +1,15 @@
+-# Karla Digital — website (staging)
++# Digital Mondo website
+ 
+-Static site for Karla Digital, a local digital marketing agency.
+-
+-## Pages
+-- `index.html` — Home
+-- `services.html` — All services in detail
+-- `industries.html` — Industries served
+-- `pricing.html` — Packages, comparison, add-ons, one-time projects
+-- `social.html` — Social media content examples (sample brands)
+-- `about.html` — About and how we work
+-- `checklist.html` — Interactive Google Business Profile checklist
+-- `contact.html` — Free marketing audit request
++Static site for Digital Mondo, live at https://digital-mondo.com.
+ 
+ ## Structure
+-- `src/` — page content (one file per page)
+-- `style.css`, `site.js` — shared styles and scripts
+-- `build.py` — wraps each page with the shared nav and footer and writes the finished site to `docs/`
++- `src/` page content (one file per page), with `src/blog/` and `src/guides/`
++- `plans.py` every price and plan, in one place
++- `service_pages.py`, `industry_pages.py`, `blog.py`, `guides.py` content for generated pages
++- `style.css`, `site.js`, `assets/` shared styles, scripts and images
++- `design/share-card.html` source of the link-preview image `assets/share-card.png` (1200x630 screenshot)
++- `build.py` adds the shared menu and footer and writes the finished site to `docs/`
+ 
+-Run `python3 build.py` after editing. GitHub Pages serves the `docs/` folder from the `karlas-agency` branch.
++Run `python3 build.py` after editing. A push to `karlas-agency` rebuilds the site automatically, and GitHub Pages serves `docs/`.
+ 
+-## Before launch
+-- Replace the placeholder email `hello@karladigital.com` (in `build.py`, `site.js` and `src/`).
++Do not put client documents or internal notes in this repository: it is public, and everything in `docs/` can be opened by anyone.
+diff --git a/build.py b/build.py
+index 9f61d88..847a1d9 100644
+--- a/build.py
++++ b/build.py
+@@ -53,7 +53,7 @@ NAV = [("services.html", "Services", "services"), ("industries.html", "Industrie
+ 
+ SCHEMA = {
+     "@context": "https://schema.org", "@type": "ProfessionalService", "@id": SITE_URL + "#org", "name": "Digital Mondo",
+-    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/apple-touch-icon.png", "image": SITE_URL + "assets/og-image.png",
++    "url": SITE_URL, "email": EMAIL, "logo": SITE_URL + "assets/apple-touch-icon.png", "image": SITE_URL + "assets/share-card.png",
+     "slogan": "Your neighborhood, seen by the world.",
+     "description": "Social media, local SEO, reputation management and websites for local businesses.",
+     "priceRange": "$400–$1,499 per month", "founder": {"@type": "Person", "name": "Karla"},
+@@ -114,7 +114,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
+     base = f'<base href="{SITE_PATH}">\n' if active == "404" else ""
+     robots = '<meta name="robots" content="noindex">\n' if active == "404" else '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n'
+     schema = (ld(SCHEMA) + ld(WEBSITE) if fname == "index.html" else "") + extra_ld
+-    img_url = og_image or SITE_URL + "assets/og-image.png"
++    img_url = og_image or SITE_URL + "assets/share-card.png"
+     img_alt = "Digital Mondo: marketing for local businesses" if not og_image else title.split(" · ")[0]
+     return f"""<!DOCTYPE html>
+ <html lang="en">
+@@ -148,6 +148,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
+ <meta name="twitter:image:alt" content="{esc(img_alt)}">
+ {schema}
+ <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
++<link rel="preload" href="assets/fonts/fraunces-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="style.css?v={ver('style.css')}">
+ <script>document.documentElement.classList.add('js')</script>
+ {style}
+@@ -158,7 +159,7 @@ def head(fname, title, desc, style, active, extra_ld="", og_image=None):
+ 
+ SUBNAV = [("social-media-management.html", "Social media management", "Posts, Reels and replies"),
+           ("local-seo.html", "Local SEO", "Google, Maps and AI search"),
+-          ("reputation-management.html", "Reputation management", "More reviews, every one answered"),
++          ("reputation-management.html", "Reputation management", "More reviews, thoughtful replies"),
+           ("website-design.html", "Websites", "Fast sites that bring in bookings")]
+ 
+ SUBMENUS = {
+@@ -237,7 +238,7 @@ FOOTER = f"""<footer>
+       <ul><li><a href="health-check.html">Marketing health check</a></li><li><a href="blog.html">Blog</a></li><li><a href="resources.html">Guides</a></li><li><a href="resources.html#tools">All free tools</a></li><li><a href="speed-check.html">Website speed check</a></li></ul>
+     </div>
+     <div class="f-notice">All company names, brands, logos and trademarks shown on this site, including Google, Instagram, Facebook, TikTok, YouTube, LinkedIn, Yelp and others, are the property of their respective owners. They are used for identification and reference purposes only and do not imply any affiliation with, sponsorship by or endorsement from the trademark holders. Digital Mondo LLC is an independent marketing agency.</div>
+-    <div class="legal"><span>© 2026 Digital Mondo LLC. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></span></div>
++    <div class="legal"><span>© <span class="f-year">2026</span> Digital Mondo LLC. All rights reserved.</span><span class="legal-links"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="accessibility.html">Accessibility</a><a href="contact.html">Contact</a></span></div>
+   </div>
+ </footer>
+ __MCTA__<button class="to-top" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+diff --git a/design/share-card.html b/design/share-card.html
+new file mode 100644
+index 0000000..11993f8
+--- /dev/null
++++ b/design/share-card.html
+@@ -0,0 +1,12 @@
++<html><head><style>
++@font-face{font-family:Fr;src:url(../assets/fonts/fraunces-latin-600-normal.woff2)}
++@font-face{font-family:In;src:url(../assets/fonts/inter-latin-600-normal.woff2)}
++body{margin:0;width:1200px;height:630px;background:#16181d;overflow:hidden;position:relative;color:#fff;background-image:radial-gradient(760px 520px at 92% 4%,rgba(168,130,92,.62),transparent 64%),radial-gradient(560px 420px at 0% 100%,rgba(169,128,90,.32),transparent 62%)}
++.l{position:absolute;left:80px;top:62px;height:92px;clip-path:inset(0 0 24% 0)}
++h1{position:absolute;left:80px;top:198px;margin:0;font:600 88px/1.02 Fr;letter-spacing:-.03em}
++h1 em{font-style:normal;background:linear-gradient(100deg,#e3c4a0,#c9a27e);-webkit-background-clip:text;color:transparent}
++p{position:absolute;left:80px;bottom:62px;margin:0;font:600 25px In;color:#d9dade}
++p b{color:#e3c4a0}
++svg.g{position:absolute;right:-70px;top:120px;width:560px}
++</style></head><body><svg class="g" viewBox="0 0 100 100" fill="none" stroke="#e3c4a0"><g opacity=".55"><circle cx="50" cy="50" r="31" stroke-width=".7"/><ellipse cx="50" cy="50" rx="13.95" ry="31" stroke-width=".6"/><path d="M50 19V81M19 50H81M23 34.5H77M23 65.5H77" stroke-width=".5"/></g><ellipse cx="50" cy="50" rx="48" ry="15.5" transform="rotate(-22 50 50)" stroke-width="1"/><circle cx="83.2" cy="27" r="3" fill="#e3c4a0" stroke="none"/></svg>
++<img class="l" src="../assets/logo-reversed.svg"><h1>Get found.<br>Get <em>chosen.</em><br>Get booked.</h1><p>Marketing for local businesses &nbsp;·&nbsp; <b>Plans from $400 a month</b></p></body></html>
+diff --git a/plans.py b/plans.py
+index 14413cf..a105cfe 100644
+--- a/plans.py
++++ b/plans.py
+@@ -24,9 +24,9 @@ PLANS = [
+      "report": "Monthly report and a 20-minute check-in call"},
+     {"name": "Pro", "price": 1499, "for": "Busy businesses that want it all handled.",
+      "smm": "3 platforms, 20 posts a month, photos or Reels in any mix, daily comments and DMs, boosted posts managed",
+-     "seo": "2 articles a month, local link building, technical fixes, AI search checks",
+-     "orm": "Up to 3 locations, reviews shown on your website, quarterly customer sentiment report",
+-     "report": "Monthly strategy call"},
++     "seo": "Everything in Growth, plus 2 articles a month, local link building, technical fixes, AI search checks",
++     "orm": "Everything in Growth, up to 3 locations, reviews shown on your website, quarterly customer sentiment report",
++     "report": "Monthly report and a strategy call"},
+ ]
+ 
+ # Websites at a fixed one-time price.
+@@ -80,6 +80,12 @@ def _card(name, price, unit, for_, lines, pop, label, combo=False, pay=None, cta
+             f'<a class="btn{"" if pop else " ghost"}" href="{escape(href)}"{extra} data-label="{escape(label)}">{escape(text)}</a></article>')
+ 
+ 
++PAY_NOTE = ('<p class="pay-note">Secure checkout with Square. Choose <b>Subscription</b> there so your plan renews each month. '
++            'By subscribing you agree to the <a href="terms.html">Terms of Service</a>.</p>')
++SITE_NOTE = ('<p class="pay-note">Secure checkout with Square, paid once in full before work starts. '
++             'By paying you agree to the <a href="terms.html">Terms of Service</a>. Not sure yet? <a href="contact.html">Start with a free audit</a>.</p>')
++
++
+ def monthly_html():
+     """The three monthly plans, each listing social, SEO, reviews and reporting."""
+     cards = ""
+@@ -87,7 +93,7 @@ def monthly_html():
+         lines = "".join(f'<li><b>{escape(short)}</b> {escape(p[key])}</li>' for key, short, _ in SERVICES)
+         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
+                        f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
+-    return f'<div class="tiers">{cards}</div>'
++    return f'<div class="tiers">{cards}</div>' + PAY_NOTE
+ 
+ 
+ def sites_html():
+@@ -97,7 +103,7 @@ def sites_html():
+         lines = "".join(f"<li>{escape(x)}</li>" for x in s["items"])
+         cards += _card(s["name"], s["price"], " one time", s["for"], lines, s.get("popular"),
+                        f'{s["name"]}, {money(s["price"])} one time', pay=PAY_SITE[s["name"]], cta="Pay for " + s["name"])
+-    return f'<div class="tiers">{cards}</div>'
++    return f'<div class="tiers">{cards}</div>' + SITE_NOTE
+ 
+ 
+ def rules_html():
+@@ -114,10 +120,10 @@ def service_plans_html(key):
+     for p in PLANS:
+         others = [s for k, s, _ in SERVICES if k not in (key, "report")]
+         lines = (f'<li><b>{escape(short)}</b> {escape(p[key])}</li>'
+-                 f'<li><b>Also included</b> {escape(" and ".join(o.lower() for o in others))}, plus {escape(p["report"][0].lower() + p["report"][1:])}</li>')
++                 f'<li><b>Also included</b> {escape(" and ".join(o if o.startswith("Local") else o.lower() for o in others))}, plus {escape(p["report"][0].lower() + p["report"][1:])}</li>')
+         cards += _card(p["name"], p["price"], "/month", p["for"], lines, p.get("popular"),
+                        f'{p["name"]} plan, {money(p["price"])}/month', combo=True, pay=PAY_PLAN[p["name"]], cta="Subscribe to " + p["name"])
+-    return f'<div class="tiers">{cards}</div>'
++    return f'<div class="tiers">{cards}</div>' + PAY_NOTE
+ 
+ 
+ def plans_json():
+diff --git a/service_pages.py b/service_pages.py
+index a8de11a..5f76927 100644
+--- a/service_pages.py
++++ b/service_pages.py
+@@ -4,7 +4,7 @@ PAGES = [
+   {"id": "social", "short": "Social Media Management", "file": "social-media-management.html", "tag": "Get chosen",
+    "title": "Social Media Management for Local Businesses",
+    "h1": "Social media, handled.",
+-   "intro": "A steady, on-brand feed that gives people a reason to follow, visit and come back. I plan it, design it, write it and post it, and you approve everything before it goes live.",
++   "intro": "A steady, on-brand feed that gives people a reason to follow, visit and come back. I plan it, design it, write it and post it, and you see the calendar before anything goes live.",
+    "desc": "Social media management for local businesses, in every plan from $400 a month: content calendars, designed posts, Reels, captions in your voice and replies.",
+    "photo": ("1690883793939-f8cca2f28ee0", "A hand holding a phone with social media apps on the screen"),
+    "best": "Businesses where looks, atmosphere or personality sell: cafés and restaurants, salons and spas, hotels, boutiques and fitness studios.",
+@@ -14,7 +14,7 @@ PAGES = [
+    "steps": [("Audit", "I look at your profiles, your competitors and what your customers respond to."),
+              ("Plan", "You get a month of posts on a simple calendar. Change anything you like."),
+              ("Create", "I design the posts, write the captions and edit the short videos."),
+-             ("Post and reply", "Everything goes out on schedule, and I answer comments and messages in your voice.")],
++             ("Post and reply", "Everything goes out on schedule, and on Growth and Pro I answer comments and messages in your voice.")],
+    "faqs": [("Do I have to be on camera?", "No. Many great local accounts never show the owner. I'll plan posts around your products, space, team and customers (with their permission). If you are comfortable on camera, short videos of you usually perform well."),
+             ("Who takes the photos and videos?", "You or your team take quick phone clips using my simple shot list, or I use your existing photos and approved stock images. On-site photo shoots can be added as a one-time project."),
+             ("Will I approve posts before they go out?", "Yes. You see each month's calendar before anything is scheduled, and you can change or remove any post."),
+@@ -30,7 +30,7 @@ PAGES = [
+    "best": "Any business that serves customers locally, especially restaurants, salons, clinics, contractors and home services.",
+    "where": ["Google Search", "Google Maps", "Apple Maps", "AI search"],
+    "included": [("Google Business Profile", ["Categories, services and description", "Weekly Google profile posts", "Hours and holiday hours kept current", "Products, services and attributes filled in"]),
+-                ("Search and listings", ["Keyword and competitor research", "On-page SEO for your key pages", "Consistent listings on 10 to 25 directories", "New service pages and articles (Growth and Pro)"])],
++                ("Search and listings", ["Keyword and competitor research", "On-page SEO for your key pages (Growth and Pro)", "Consistent listings on 10 to 25 directories", "New articles for your site (Growth and Pro)"])],
+    "steps": [("Audit", "I check your profile, website and listings, and see who shows up ahead of you."),
+              ("Fix the foundations", "Correct categories, complete details, consistent name, address and phone everywhere."),
+              ("Stay active", "Weekly posts, fresh photos and new pages show Google you're open and relevant."),
+@@ -43,8 +43,8 @@ PAGES = [
+    "guide": "guide-google-business-profile"},
+   {"id": "reviews", "short": "Reputation Management", "file": "reputation-management.html", "tag": "Get trusted",
+    "title": "Online Reputation and Review Management",
+-   "h1": "More good reviews. Every one answered.",
+-   "intro": "Reviews are today's word of mouth. I help you earn more genuine reviews from happy customers, the right way, and reply thoughtfully to every one, good or bad.",
++   "h1": "More good reviews. Good replies, too.",
++   "intro": "Reviews are today's word of mouth. I help you earn more genuine reviews from happy customers, the right way, and I reply thoughtfully to the good and the bad.",
+    "desc": "Online reputation management, in every plan from $400 a month: review monitoring, replies to your reviews, review requests and alerts for bad reviews.",
+    "photo": ("1753351052363-53ce102830eb", "A smiling owner standing in her coffee shop"),
+    "best": "Any business where customers compare options before choosing, which is nearly all of them.",
+@@ -53,7 +53,7 @@ PAGES = [
+                 ("Every month", ["Monitoring on Google, Facebook and Yelp", "Replies to new reviews in your voice", "Alerts for negative reviews", "Rating and review count tracking"])],
+    "steps": [("Audit", "I read your existing reviews and replies, and how you compare with competitors."),
+              ("Set up asking", "Simple links, QR cards and messages so every customer can leave a review in seconds."),
+-             ("Reply to everything", "Thoughtful replies to new reviews, and fast, calm responses to critical ones."),
++             ("Reply", "Thoughtful replies to new reviews, and fast, calm responses to critical ones."),
+              ("Report", "A monthly summary of new reviews, your rating and what customers keep mentioning.")],
+    "faqs": [("Can you remove bad reviews?", "Reviews can only be removed by the platform when they break its rules, for example spam or fake reviews. I'll report those for you. For genuine negative reviews, a calm, helpful reply is the best fix, and new positive reviews soon outweigh them."),
+             ("Do you write fake reviews or offer incentives?", "Never. Buying, writing or rewarding reviews breaks Google's policies and federal rules, and can get your profile restricted. Everything I do follows the rules."),
+diff --git a/site.js b/site.js
+index 0225923..f793178 100644
+--- a/site.js
++++ b/site.js
+@@ -8,6 +8,9 @@
+     rv.forEach(function (el) { io.observe(el); });
+   } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+ 
++  // Copyright year
++  document.querySelectorAll('.f-year').forEach(function (y) { y.textContent = Math.max(2026, new Date().getFullYear()); });
++
+   // Mobile menu
+   var mb = document.querySelector('.menu-btn'), nl = document.getElementById('navlist'), navEl = document.querySelector('.nav');
+   function setMenu(open) {
+@@ -56,8 +59,16 @@
+       var name = val('name'), biz = val('business'), email = val('email');
+       if (!name || !biz || !/^\S+@\S+\.\S+$/.test(email)) {
+         msg.textContent = 'Please add your name, business name and a valid email.';
+-        msg.classList.add('show'); return;
++        msg.classList.add('show');
++        var first = null;
++        [['name', !name], ['business', !biz], ['email', !/^\S+@\S+\.\S+$/.test(email)]].forEach(function (x) {
++          var el = f.elements[x[0]]; if (!el) return;
++          if (x[1]) { el.setAttribute('aria-invalid', 'true'); first = first || el; } else el.removeAttribute('aria-invalid');
++        });
++        if (first) first.focus();
++        return;
+       }
++      ['name', 'business', 'email'].forEach(function (n) { if (f.elements[n]) f.elements[n].removeAttribute('aria-invalid'); });
+       if (f.elements._gotcha && f.elements._gotcha.value) return; // a bot filled the hidden field
+       var lines = [];
+       Array.prototype.forEach.call(f.elements, function (el) {
+@@ -112,6 +123,46 @@
+     });
+   });
+ 
++  // ---------- Home: photo slider ----------
++  var hs = document.getElementById('heroSlider');
++  if (hs) {
++    var tr = hs.querySelector('.hs-track'), n = tr.children.length, tog = hs.querySelector('[data-hs=toggle]');
++    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stopped = calm, held = false, seen = true, timer = 0;
++    var at = function () { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); };
++    var to = function (i) {
++      var k = (i + n) % n, left = k * tr.clientWidth;
++      if (calm) { tr.scrollLeft = left; return; }
++      if (k === i) { tr.scrollTo({ left: left, behavior: 'smooth' }); return; }
++      tr.classList.add('dip'); setTimeout(function () { tr.scrollTo({ left: left, behavior: 'instant' }); tr.classList.remove('dip'); }, 350);
++    };
++    var plan = function () { clearInterval(timer); timer = 0; if (!stopped && !held && seen && !document.hidden) timer = setInterval(function () { to(at() + 1); }, 5500); };
++    var stop = function (v) { stopped = v; hs.classList.toggle('paused', v); tog.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); plan(); };
++    hs.querySelector('[data-hs=prev]').addEventListener('click', function () { stop(true); to(at() - 1); });
++    hs.querySelector('[data-hs=next]').addEventListener('click', function () { stop(true); to(at() + 1); });
++    tog.addEventListener('click', function () { stop(!stopped); });
++    tr.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && e.target === tr) { e.preventDefault(); stop(true); to(at() + d); } });
++    ['pointerdown', 'touchstart'].forEach(function (t) { tr.addEventListener(t, function () { stop(true); }, { passive: true }); });
++    hs.addEventListener('mouseenter', function () { held = true; plan(); });
++    hs.addEventListener('mouseleave', function () { held = false; plan(); });
++    hs.addEventListener('focusin', function () { held = true; plan(); });
++    hs.addEventListener('focusout', function () { held = false; plan(); });
++    document.addEventListener('visibilitychange', plan);
++    var rz = 0, cur = 0;
++    tr.addEventListener('scroll', function () { if (!rz) cur = at(); }, { passive: true });
++    window.addEventListener('resize', function () { clearTimeout(rz); var keep = cur; rz = setTimeout(function () { tr.scrollLeft = keep * tr.clientWidth; rz = 0; }, 120); });
++    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }).observe(hs);
++    stop(stopped);
++  }
++
++  // ---------- Home: business types row ----------
++  var car = document.getElementById('typesCar');
++  if (car) {
++    var cb = document.querySelectorAll('[data-car]');
++    var ends = function () { cb[0].disabled = car.scrollLeft < 8; cb[1].disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 8; };
++    cb.forEach(function (b) { b.addEventListener('click', function () { car.scrollBy({ left: +b.dataset.car * Math.max(300, car.clientWidth * 0.6), behavior: 'smooth' }); }); });
++    car.addEventListener('scroll', ends, { passive: true }); window.addEventListener('resize', ends); ends();
++  }
++
+   // ---------- Blog: topic filter and search ----------
+   var bGrid = document.getElementById('blogGrid');
+   if (bGrid) {
+@@ -179,7 +230,7 @@
+   });
+ 
+   // Remember a chosen plan so the audit form can mention it
+-  document.querySelectorAll('[data-label]').forEach(function (a) {
++  document.querySelectorAll('a[data-label]').forEach(function (a) {
+     a.addEventListener('click', function () { try { sessionStorage.setItem('ka-plan', a.dataset.label); } catch (e) {} });
+   });
+ 
+@@ -244,7 +295,7 @@
+     var color = function (n) { return n >= 90 ? '#1a8f5a' : n >= 50 ? '#c77700' : '#c2412f'; };
+     var ring = function (label, n) {
+       var c = 2 * Math.PI * 40, off = c * (1 - n / 100);
+-      return '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e6e8e2" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + color(n) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="' + color(n) + '" font-family="Bricolage Grotesque, sans-serif">' + n + '</text></svg><b>' + label + '</b><small>' + (n >= 90 ? 'Good' : n >= 50 ? 'Needs work' : 'Poor') + '</small></div>';
++      return '<div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#e6e8e2" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + color(n) + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + off.toFixed(1) + '" transform="rotate(-90 50 50)"/><text x="50" y="58" text-anchor="middle" font-size="26" font-weight="800" fill="' + color(n) + '" font-family="Inter, sans-serif">' + n + '</text></svg><b>' + label + '</b><small>' + (n >= 90 ? 'Good' : n >= 50 ? 'Needs work' : 'Poor') + '</small></div>';
+     };
+     sf.addEventListener('submit', function (e) {
+       e.preventDefault();
+diff --git a/src/about.html b/src/about.html
+index bcebb37..f29808c 100644
+--- a/src/about.html
++++ b/src/about.html
+@@ -121,7 +121,7 @@
+     </div>
+     <ol class="timeline reveal">
+       <li><div class="when">Week 1</div><h3>Free audit &amp; call</h3><p>I review your online presence and walk you through what I found, with a recommended package and price.</p></li>
+-      <li><div class="when">Week 2</div><h3>Kickoff</h3><p>A one-hour session to learn your goals, customers and voice. I collect logins, photos and brand files.</p></li>
++      <li><div class="when">Week 2</div><h3>Kickoff</h3><p>A one-hour session to learn your goals, customers and voice. I collect photos and brand files, and you invite me to your accounts, no passwords needed.</p></li>
+       <li><div class="when">Weeks 2–4</div><h3>Setup</h3><p>Profiles cleaned up, templates designed, review system set up and your first content calendar sent for approval.</p></li>
+       <li><div class="when">Month 2</div><h3>Steady rhythm</h3><p>Content goes out weekly, reviews get replies and your first monthly report arrives.</p></li>
+       <li><div class="when">Month 3</div><h3>Review &amp; refine</h3><p>We look at what's working, adjust the plan, and decide together what to focus on next.</p></li>
+diff --git a/src/book.html b/src/book.html
+index 12ca9bb..59f6667 100644
+--- a/src/book.html
++++ b/src/book.html
+@@ -19,7 +19,7 @@
+ .opt-grid small, .time-grid small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; margin-top: 2px; }
+ .day-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+ .day-grid span { display: grid; place-items: center; text-align: center; padding: 10px 4px; border: 1px solid var(--line); border-radius: 14px; background: #fff; transition: border-color .2s, background .2s, color .2s; }
+-.day-grid span small { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
++.day-grid span small { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+ .day-grid span b { font-family: var(--display); font-size: 22px; font-weight: 600; line-height: 1.1; }
+ .day-grid span em { font-style: normal; font-size: 12px; color: var(--muted); }
+ .time-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@@ -111,7 +111,9 @@
+   var html = '', n = 0;
+   while (n < 10) {
+     var wd = d.getDay();
+-    if (wd !== 0 && wd !== 6) {
++    // No weekends or holidays (month-day)
++    var off = ['1-1', '7-4', '12-24', '12-25'].indexOf((d.getMonth() + 1) + '-' + d.getDate()) > -1;
++    if (wd !== 0 && wd !== 6 && !off) {
+       var label = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+       html += '<label><input type="radio" name="day" data-label="Day" value="' + label + '"' + (n === 0 ? ' checked' : '') + '><span><small>' + d.toLocaleDateString('en-US', { weekday: 'short' }) +
+         '</small><b>' + d.getDate() + '</b><em>' + d.toLocaleDateString('en-US', { month: 'short' }) + '</em></span></label>';
+diff --git a/src/faq.html b/src/faq.html
+index 7238f9b..4185f19 100644
+--- a/src/faq.html
++++ b/src/faq.html
+@@ -48,7 +48,7 @@
+         <details><summary>Can I buy just one service?</summary><p>Every plan includes local SEO, reviews and social media, because they work best together. Basic is the most affordable way to get all three.</p></details>
+         <details><summary>Is there a contract?</summary><p>No. Plans are month to month with 30 days' notice. Websites are a one-time price with no monthly fee.</p></details>
+         <details><summary>What else do I pay for?</summary><p>Ad spend, your domain and website hosting are paid by you, in your name. Anything outside the plans, like ads, email or extra locations, is quoted separately.</p></details>
+-        <details><summary>How do I pay?</summary><p>An invoice you pay online by card or bank transfer (ACH) through Stripe. Monthly plans are billed in advance, and websites are billed once.</p></details>
++        <details><summary>How do I pay?</summary><p>By card through a secure Square checkout. Monthly plans renew automatically each month until you cancel, and a website is paid in full once, before work starts. You get a receipt by email each time.</p></details>
+         <details><summary>Is ad spend included?</summary><p>No. You pay Google or Meta directly from your own ad account, so you always see where every dollar goes.</p></details>
+       </div>
+     </section>
+@@ -68,7 +68,7 @@
+       <h2>Working together</h2>
+       <div class="faq">
+         <details><summary>How much of my time will it take?</summary><p>About an hour at kickoff, then a few minutes a month to approve your content calendar and send photos when you have them.</p></details>
+-        <details><summary>Do I get to approve posts?</summary><p>Yes. You approve the monthly content calendar before anything goes out.</p></details>
++        <details><summary>Do I get to approve posts?</summary><p>Yes. You get the monthly content calendar to review before it goes out. If I haven't heard back within 3 business days, it goes out as planned so your pages stay active.</p></details>
+         <details><summary>How do you report results?</summary><p>A plain-English monthly report: what I did, what changed, and what's next. Growth includes a 20-minute monthly check-in call, and Pro a monthly strategy call.</p></details>
+         <details><summary>Do you work with businesses outside your area?</summary><p>Yes. Everything is done online, so I work with local businesses anywhere in the U.S.</p></details>
+         <details><summary>How fast do you reply?</summary><p>Same business day for clients, and within one business day for new inquiries.</p></details>
+@@ -80,7 +80,7 @@
+       <div class="faq">
+         <details><summary>Who owns my accounts and content?</summary><p>You do, always. I work inside accounts in your name and everything I create for you is yours to keep.</p></details>
+         <details><summary>Do you need my passwords?</summary><p>No. I ask for manager or collaborator access on Google, Meta and your website, which you can remove at any time.</p></details>
+-        <details><summary>What happens if I cancel?</summary><p>I hand over everything I created and any logins I set up for you, then remove my access. No hostage-taking.</p></details>
++        <details><summary>What happens if I cancel?</summary><p>I hand over everything I created and any accounts I set up for you, then remove my access. No hostage-taking.</p></details>
+         <details><summary>How do you handle my data?</summary><p>Carefully. Read the <a href="privacy.html">Privacy Policy</a> for details.</p></details>
+       </div>
+     </section>
+diff --git a/src/health-check.html b/src/health-check.html
+index b09c76a..7112040 100644
+--- a/src/health-check.html
++++ b/src/health-check.html
+@@ -135,7 +135,7 @@
+       <div class="hc-box">
+         <span class="metal-label">A plan that fits</span>
+         <h2 style="margin-top:12px" id="hcPlanTitle">Your recommended plan.</h2>
+-        <p id="hcPlanIntro">Based on where you scored lowest. Month to month, cancel any time.</p>
++        <p id="hcPlanIntro">Based on where you scored lowest. Month to month, with 30 days' notice to stop.</p>
+         <ul class="hc-plan" id="hcPlan"></ul>
+         <p class="hc-note" id="hcPlanNote">Every monthly plan includes local SEO, reviews and social media.</p>
+         <div class="hc-acts">
+diff --git a/src/industries.html b/src/industries.html
+index cbab140..690ea27 100644
+--- a/src/industries.html
++++ b/src/industries.html
+@@ -1,7 +1,7 @@
+ <style>
+ .ind { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+ .ind article { background: var(--card); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 80px; }
+-.ind .top { padding: 26px 26px 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; min-height: 210px; position: relative; overflow: hidden; color: #fff !important; }
++.ind .top { background: #3a3f47; padding: 26px 26px 22px; display: flex; justify-content: space-between; align-items: end; gap: 16px; min-height: 210px; position: relative; overflow: hidden; color: #fff !important; }
+ .ind .top img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+ .ind article:hover .top img { transform: scale(1.05); }
+ .ind .top::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,.72)); }
+diff --git a/src/pricing.html b/src/pricing.html
+index 268cf4d..514c7cc 100644
+--- a/src/pricing.html
++++ b/src/pricing.html
+@@ -42,6 +42,12 @@
+ .rules li { padding-left: 30px; position: relative; font-size: 16px; }
+ .rules li::before { content: "✓"; position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; display: grid; place-items: center; font-weight: 700; }
+ @media (max-width: 800px) { .pr-rules { grid-template-columns: 1fr; padding: 22px; } }
++.steps { display: grid; grid-template-columns: repeat(4, 1fr); margin: 44px 0 0; border-top: 2px solid var(--ink); padding: 0; }
++.steps li { list-style: none; padding: 26px 24px 0 0; }
++.steps .n { font-family: var(--ui); background: linear-gradient(135deg, var(--accent), #c9a27e 60%, #a9805a); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 64px; font-weight: 600; line-height: 1; }
++.steps h3 { font-size: 22px; margin: 14px 0 8px; }
++.steps p { color: var(--muted); font-size: 15.5px; }
++@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 22px; column-gap: 16px; } .steps li { padding: 18px 0 0; } .steps .n { font-size: 44px; } }
+ </style>
+ 
+ <header class="page-head price-head">
+@@ -68,7 +74,7 @@
+       <p class="intro">Social media, local SEO and reputation management in every plan, because they work best together. Month to month, with 30 days' notice to stop.</p>
+     </div>
+     <div class="reveal">{{monthly_plans}}</div>
+-    <p class="pk-note reveal" style="margin-top:22px;color:var(--muted);font-size:15px">Prices are per month for one location. At checkout, choose <b>Subscription</b> so your plan renews monthly. Ad spend is paid directly to Google or Meta.</p>
++    <p class="pk-note reveal" style="margin-top:22px;color:var(--muted);font-size:15px">Basic and Growth cover one location, and Pro covers up to three. Ad spend is paid directly to Google or Meta.</p>
+   </div>
+ </section>
+ 
+@@ -86,6 +92,18 @@
+   </div>
+ </section>
+ 
++<section id="next" class="next-sec">
++  <div class="wrap">
++    <div class="reveal"><div class="eyebrow">After you check out</div><h2 class="h2">What happens next.</h2></div>
++    <ol class="steps">
++      <li class="reveal"><div class="n">01</div><h3>Your receipt</h3><p>Square emails your receipt right away. I get a notice at the same time, so there is nothing to forward.</p></li>
++      <li class="reveal" style="--d:.1s"><div class="n">02</div><h3>A note from me</h3><p>I email you within one business day to set up your kickoff and answer any questions.</p></li>
++      <li class="reveal" style="--d:.2s"><div class="n">03</div><h3>Your client portal</h3><p>You get a private login to approve work, see results and message me in one place.</p></li>
++      <li class="reveal" style="--d:.3s"><div class="n">04</div><h3>Kickoff</h3><p>We cover your goals, customers and voice, and I start on your profiles, calendar or website.</p></li>
++    </ol>
++  </div>
++</section>
++
+ <section id="value" class="value-sec">
+   <div class="wrap">
+     <div class="sec-head reveal">
+diff --git a/src/privacy.html b/src/privacy.html
+index dcf8692..15deafb 100644
+--- a/src/privacy.html
++++ b/src/privacy.html
+@@ -2,7 +2,7 @@
+   <div class="wrap">
+     <div class="eyebrow">Legal</div>
+     <h1>Privacy Policy</h1>
+-    <p class="meta-line">Effective November 25, 2026 · Last updated November 25, 2026</p>
++    <p class="meta-line">Effective November 25, 2026 · Last updated December 21, 2026</p>
+   </div>
+ </header>
+ 
+@@ -47,7 +47,7 @@
+       <li><strong>Call requests:</strong> the topic, day and time you pick, your time zone and the contact details you enter on the booking page.</li>
+       <li><strong>Newsletter:</strong> your email address, if you sign up for the monthly note on the blog.</li>
+       <li><strong>Client onboarding:</strong> billing contact details, business information, brand files and the access you grant to your business accounts.</li>
+-      <li><strong>Payments:</strong> handled by Stripe. I see the payment status and the last four digits of a card, never the full card or bank number.</li>
++      <li><strong>Payments:</strong> handled by Square. I see the payment status and the last four digits of a card, never the full card number.</li>
+     </ul>
+     <h3>Information collected automatically</h3>
+     <ul>
+@@ -69,21 +69,22 @@
+     <h2 id="share">4. Who I share it with</h2>
+     <p>I share personal information only with service providers that help me run the business, and only as needed:</p>
+     <ul>
+-      <li>Email and file storage (Google Workspace)</li>
+-      <li>Payments (Stripe)</li>
+-      <li>Website hosting and delivery</li>
++      <li>Email and file storage (Microsoft 365)</li>
++      <li>Website forms (Formspree), which delivers what you submit to my inbox. A copy is also saved in my own client portal so I can follow up</li>
++      <li>Payments (Square)</li>
++      <li>Website and client portal hosting, delivery and traffic statistics (GitHub, GoDaddy and Cloudflare)</li>
+       <li>Design, scheduling and productivity tools used to deliver your work</li>
+       <li>Trusted contractors working on your account, who are bound by confidentiality</li>
+     </ul>
+     <p>I may also disclose information if required by law, to protect rights and safety, or as part of a sale or transfer of the business. I do not sell personal information and do not share it for cross-context behavioral advertising.</p>
+ 
+     <h2 id="cookies">5. Cookies and browser storage</h2>
+-    <p>This website does not use advertising or analytics cookies. Two features store small amounts of data in your own browser, which never leave your device:</p>
++    <p>This website does not use advertising or analytics cookies. I count visits with Cloudflare Web Analytics, which does not use cookies or build profiles of visitors. Two features store small amounts of data in your own browser, which never leave your device:</p>
+     <ul>
+       <li>The Google Business Profile checklist remembers which items you've ticked (local storage), until you clear it.</li>
+       <li>When you choose a plan, the site remembers it so it can fill in the audit form (session storage), until you close the tab.</li>
+     </ul>
+-    <p>If analytics are added in the future, this policy will be updated first, and any non-essential cookies will be described here.</p>
++    <p>If this changes, the policy will be updated first, and any non-essential cookies will be described here.</p>
+ 
+     <h2 id="clients">6. Client account data</h2>
+     <p>When I manage your Google Business Profile, social media, reviews or website, I can see data inside those accounts, including your customers' public reviews, comments and messages. I use it only to deliver your services and don't copy it for any other purpose. You remain responsible for your own privacy notices to your customers.</p>
+diff --git a/src/review-cards.html b/src/review-cards.html
+index 4778e5d..df70e6d 100644
+--- a/src/review-cards.html
++++ b/src/review-cards.html
+@@ -118,7 +118,7 @@
+ <section>
+   <div class="wrap">
+     <div class="cta-band reveal">
+-      <div><h2>Want printed cards and replies handled?</h2><p>On a reputation plan I set up review links, QR cards and follow-up messages, and reply to every review in your voice.</p></div>
++      <div><h2>Want printed cards and replies handled?</h2><p>On the Growth and Pro plans I set up review links, QR cards and follow-up messages, and reply to every review in your voice.</p></div>
+       <a class="btn" href="reputation-management.html">See reputation plans</a>
+     </div>
+   </div>
+diff --git a/src/services.html b/src/services.html
+index bce392a..66654b3 100644
+--- a/src/services.html
++++ b/src/services.html
+@@ -12,7 +12,7 @@
+ .svc { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; padding: 56px 0; border-top: 1px solid var(--line); scroll-margin-top: 80px; }
+ .svc .num { font-family: var(--body); font-weight: 700; font-size: 12.5px; color: var(--steel); letter-spacing: .18em; }
+ .svc h2 { font-size: clamp(32px, 4vw, 44px); font-weight: 600; margin: 8px 0 14px; }
+-.svc .tag { display: inline-block; font-family: var(--body); font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--metal); color: var(--ink); padding: 5px 11px; border-radius: 999px; margin-left: 8px; vertical-align: middle; border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.18); }
++.svc .tag { display: inline-block; font-family: var(--body); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; background: var(--metal); color: var(--ink); padding: 5px 11px; border-radius: 999px; margin-left: 8px; vertical-align: middle; border: 1px solid rgba(255,255,255,.8); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,.18); }
+ .svc-ph { grid-column: 1 / -1; aspect-ratio: 21 / 9; border-radius: 20px; }
+ .svc .lede { font-size: 18px; color: var(--muted); max-width: 46ch; }
+ .svc .best { margin-top: 20px; font-size: 15px; }
+@@ -92,7 +92,7 @@
+     <div class="panels">
+       <div class="ph svc-ph">{{img:1690883793939-f8cca2f28ee0:760:A hand holding a phone with social media apps}}</div>
+       <div class="card"><h3>Setup</h3><ul class="ticks"><li>Profile and bio refresh</li><li>Brand templates for posts and Stories</li><li>Content pillars and posting rhythm</li><li>Hashtag and local tag research</li></ul></div>
+-      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Content calendar for approval</li><li>Designed posts and carousels</li><li>Reel and TikTok shot lists</li><li>Captions in your voice</li><li>Scheduling and comment replies</li></ul></div>
++      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Content calendar for approval</li><li>Designed posts and carousels</li><li>Reel and TikTok shot lists</li><li>Captions in your voice</li><li>Scheduling and posting</li><li>Comment replies (Growth and Pro)</li></ul></div>
+       <div class="card wide"><h3>Try it free first</h3><p>The free <a href="post-planner.html" style="color:#fff">post planner</a> builds four weeks of post ideas for your kind of business, so you can see the approach before we ever talk.</p></div>
+     </div>
+   </article>
+@@ -110,7 +110,7 @@
+     <div class="panels">
+       <div class="ph svc-ph">{{img:1528698827591-e19ccd7bc23d:760:A bicycle parked outside a local lamp shop}}</div>
+       <div class="card"><h3>Google Business Profile</h3><ul class="ticks"><li>Categories, services and description</li><li>Weekly posts and new photos</li><li>Hours and holiday hours kept current</li><li>Questions answered</li></ul></div>
+-      <div class="card"><h3>Search and listings</h3><ul class="ticks"><li>Keyword and competitor research</li><li>On-page SEO for key pages</li><li>Consistent listings on 10–25 directories</li><li>New service pages and articles</li></ul></div>
++      <div class="card"><h3>Search and listings</h3><ul class="ticks"><li>Keyword and competitor research</li><li>On-page SEO for key pages (Growth and Pro)</li><li>Consistent listings on 10–25 directories</li><li>New articles for your site (Growth and Pro)</li></ul></div>
+       <div class="card wide"><h3>AI search visibility</h3><p>More people now ask AI assistants for recommendations. I keep your business facts consistent across the web and check how tools like ChatGPT and Google's AI Overviews describe you.</p></div>
+     </div>
+   </article>
+@@ -127,8 +127,8 @@
+     </div>
+     <div class="panels">
+       <div class="ph svc-ph">{{img:1753351052363-53ce102830eb:760:A smiling owner standing in her coffee shop}}</div>
+-      <div class="card"><h3>Setup</h3><ul class="ticks"><li>Simple review links and QR codes</li><li>Follow-up text and email templates</li><li>Counter cards or table tents</li><li>Response guidelines in your voice</li></ul></div>
+-      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Replies to every new review</li><li>Alerts for negative reviews</li><li>Review request reminders</li><li>Rating and volume tracking</li></ul></div>
++      <div class="card"><h3>Setup</h3><ul class="ticks"><li>Review links and QR codes (Growth and Pro)</li><li>Follow-up text and email templates</li><li>Counter cards or table tents</li><li>Response guidelines in your voice</li></ul></div>
++      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Replies to new reviews (every one on Growth and Pro)</li><li>Alerts for negative reviews</li><li>Review request reminders (Growth and Pro)</li><li>Rating and volume tracking</li></ul></div>
+       <div class="card wide"><h3>My approach</h3><p>I only ask real customers for honest reviews. I never buy reviews, write fake ones or filter out unhappy customers. That keeps your profile trustworthy and within platform rules.</p></div>
+     </div>
+   </article>
+diff --git a/src/terms.html b/src/terms.html
+index 3a0a0c5..e57d998 100644
+--- a/src/terms.html
++++ b/src/terms.html
+@@ -2,7 +2,7 @@
+   <div class="wrap">
+     <div class="eyebrow">Legal</div>
+     <h1>Terms of Service</h1>
+-    <p class="meta-line">Effective November 25, 2026 · Last updated November 25, 2026</p>
++    <p class="meta-line">Effective November 25, 2026 · Last updated December 21, 2026</p>
+   </div>
+ </header>
+ 
+@@ -56,8 +56,8 @@
+     <h2 id="billing">4. Fees and billing</h2>
+     <ul>
+       <li><strong>Monthly plans</strong> are billed in advance on the same day each month, starting when you sign up. Work begins once the first payment clears.</li>
+-      <li><strong>Websites and other one-time projects</strong> are billed as stated in the proposal, typically 50% to start and 50% on delivery.</li>
+-      <li><strong>Payment</strong> is made online through Stripe by card or bank transfer (ACH). You authorize recurring charges for your plan until it is canceled.</li>
++      <li><strong>Websites</strong> are paid once, in full, before work starts. Other one-time projects are billed as stated in your written quote.</li>
++      <li><strong>Payment</strong> is made online by card through Square, a secure payment service. When you choose a subscription, you authorize recurring monthly charges for your plan until it is canceled.</li>
+       <li><strong>Late payment:</strong> if a payment is more than 10 days late, work may be paused until it is paid.</li>
+       <li><strong>Discounts</strong>, if offered, apply only as stated in writing and do not stack unless stated.</li>
+       <li><strong>Ad spend, domain, hosting, software and third-party costs</strong> (for example, Google or Meta ad budgets, your domain name and website hosting, premium plugins or stock media) are paid by you directly or reimbursed, and are not included in plan prices unless stated.</li>
+@@ -68,7 +68,7 @@
+     <h2 id="term">5. Term and cancellation</h2>
+     <p>Monthly plans continue month to month until canceled. Either of us may cancel with 30 days' written notice by email. Fees already paid are non-refundable, and work continues through the end of the notice period.</p>
+     <p><strong>Websites</strong> are one-time projects with no minimum term. Once the project is paid in full, the website is yours, and your domain and hosting stay in your name.</p>
+-    <p>When a plan ends, I will hand over logins I set up for you, content created for you and any files you have paid for, and remove my access to your accounts.</p>
++    <p>When a plan ends, I will hand over any accounts I set up for you, content created for you and any files you have paid for, and remove my access to your accounts.</p>
+ 
+     <h2 id="client">6. Your responsibilities</h2>
+     <ul>
