@@ -44,6 +44,10 @@
   // Audit forms. With FORM_ENDPOINT set (a form service or Cloudflare Worker URL) requests are sent
   // straight to the inbox; without it, or if sending fails, the visitor gets a ready-made email draft.
   var FORM_ENDPOINT = 'https://formspree.io/f/xjyradwg', EMAIL = 'hello@digital-mondo.com';
+  // Every request also lands in Karla's portal as a lead (Today shows it first). Fire and forget:
+  // the email copy below is still the one the visitor's confirmation depends on.
+  var PORTAL_LEADS = 'https://portal.digital-mondo.com/api/index.php?a=lead-in';
+  var toPortal = function (data) { try { if (window.fetch) fetch(PORTAL_LEADS, { method: 'POST', body: data, mode: 'cors', credentials: 'omit', keepalive: true }).catch(function () {}); } catch (e) {} };
   document.querySelectorAll('form.audit-form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -67,10 +71,11 @@
         msg.innerHTML = lead + ' <a href="' + href + '">Open it in your email app</a> to send it, or email ' + EMAIL + ' directly.';
         msg.classList.add('show');
       };
+      var data = new FormData(f); data.append('_subject', (f.dataset.subject || 'Free audit request') + ': ' + biz); data.append('summary', lines.join('\n'));
+      toPortal(data);
       if (!FORM_ENDPOINT || !window.fetch) { draft('Your request is ready.'); return; }
       var btn = f.querySelector('[type=submit]'), label = btn.textContent;
       btn.disabled = true; btn.textContent = 'Sending…';
-      var data = new FormData(f); data.append('_subject', (f.dataset.subject || 'Free audit request') + ': ' + biz); data.append('summary', lines.join('\n'));
       fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         f.reset(); f.dispatchEvent(new Event('change')); msg.textContent = 'Thank you, ' + name + '! ' + (f.dataset.subject ? 'I\u2019ll confirm your call by email within one business day.' : 'Your request is in. I\u2019ll reply within one business day.'); msg.classList.add('show');
@@ -96,9 +101,10 @@
       if (f.elements._gotcha && f.elements._gotcha.value) return;
       var href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent('Newsletter signup') + '&body=' + encodeURIComponent('Please add me to the Digital Mondo monthly note: ' + email);
       var draft = function (lead) { msg.innerHTML = lead + ' <a href="' + href + '">Open it in your email app</a> to send it.'; };
+      var data = new FormData(f); data.append('_subject', 'Newsletter signup'); data.append('summary', 'Newsletter signup: ' + email);
+      toPortal(data);
       if (!FORM_ENDPOINT || !window.fetch) { draft('Almost there.'); return; }
       var btn = f.querySelector('[type=submit]'); btn.disabled = true;
-      var data = new FormData(f); data.append('_subject', 'Newsletter signup'); data.append('summary', 'Newsletter signup: ' + email);
       fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).then(function (r) {
         if (!r.ok) throw new Error(r.status);
         f.reset(); msg.textContent = 'You’re on the list. Thank you!';
