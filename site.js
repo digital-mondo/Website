@@ -230,7 +230,7 @@
 
   // ---------- Website speed check (Google PageSpeed Insights) ----------
   // Optional: paste a free Google PageSpeed Insights API key here so the test never hits the shared daily limit.
-  var PSI_KEY = '';
+  var PSI_KEY = 'AIzaSyAu-4KYDkl6gj5h-JHPiWvCZHq7yqkB3Ls';
   var sf = document.getElementById('speedForm');
   if (sf) {
     var st = document.getElementById('speedStatus'), out = document.getElementById('speedOut');
