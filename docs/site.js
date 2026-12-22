@@ -43,7 +43,7 @@
 
   // Audit forms. With FORM_ENDPOINT set (a form service or Cloudflare Worker URL) requests are sent
   // straight to the inbox; without it, or if sending fails, the visitor gets a ready-made email draft.
-  var FORM_ENDPOINT = '', EMAIL = 'hello@digital-mondo.com';
+  var FORM_ENDPOINT = 'https://formspree.io/f/xjyradwg', EMAIL = 'hello@digital-mondo.com';
   document.querySelectorAll('form.audit-form').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault();

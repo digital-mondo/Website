@@ -24,7 +24,7 @@ SOCIAL = [
 BOOKING_URL = ""        # e.g. a Calendly or Google Calendar booking page: adds "Book a call" buttons
 ANALYTICS_TOKEN = ""    # Cloudflare Web Analytics token: adds the cookie-free analytics beacon
 # Where the audit form posts (a form service or Cloudflare Worker URL). Empty: visitors get an email draft instead.
-FORM_ENDPOINT = ""
+FORM_ENDPOINT = "https://formspree.io/f/xjyradwg"
 
 PAGES = {
     'index.html'          : ('Digital Mondo · Marketing for Local Businesses', 'Social media, local SEO, review management and websites for local businesses. Monthly plans from $400, websites from $499. Month to month, no contract.', 'home'),
