@@ -123,46 +123,6 @@
     });
   });
 
-  // ---------- Home: photo slider ----------
-  var hs = document.getElementById('heroSlider');
-  if (hs) {
-    var tr = hs.querySelector('.hs-track'), n = tr.children.length, tog = hs.querySelector('[data-hs=toggle]');
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, stopped = calm, held = false, seen = true, timer = 0;
-    var at = function () { return Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); };
-    var to = function (i) {
-      var k = (i + n) % n, left = k * tr.clientWidth;
-      if (calm) { tr.scrollLeft = left; return; }
-      if (k === i) { tr.scrollTo({ left: left, behavior: 'smooth' }); return; }
-      tr.classList.add('dip'); setTimeout(function () { tr.scrollTo({ left: left, behavior: 'instant' }); tr.classList.remove('dip'); }, 350);
-    };
-    var plan = function () { clearInterval(timer); timer = 0; if (!stopped && !held && seen && !document.hidden) timer = setInterval(function () { to(at() + 1); }, 5500); };
-    var stop = function (v) { stopped = v; hs.classList.toggle('paused', v); tog.setAttribute('aria-label', v ? 'Play slideshow' : 'Pause slideshow'); plan(); };
-    hs.querySelector('[data-hs=prev]').addEventListener('click', function () { stop(true); to(at() - 1); });
-    hs.querySelector('[data-hs=next]').addEventListener('click', function () { stop(true); to(at() + 1); });
-    tog.addEventListener('click', function () { stop(!stopped); });
-    tr.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && e.target === tr) { e.preventDefault(); stop(true); to(at() + d); } });
-    ['pointerdown', 'touchstart'].forEach(function (t) { tr.addEventListener(t, function () { stop(true); }, { passive: true }); });
-    hs.addEventListener('mouseenter', function () { held = true; plan(); });
-    hs.addEventListener('mouseleave', function () { held = false; plan(); });
-    hs.addEventListener('focusin', function () { held = true; plan(); });
-    hs.addEventListener('focusout', function () { held = false; plan(); });
-    document.addEventListener('visibilitychange', plan);
-    var rz = 0, cur = 0;
-    tr.addEventListener('scroll', function () { if (!rz) cur = at(); }, { passive: true });
-    window.addEventListener('resize', function () { clearTimeout(rz); var keep = cur; rz = setTimeout(function () { tr.scrollLeft = keep * tr.clientWidth; rz = 0; }, 120); });
-    if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; plan(); }).observe(hs);
-    stop(stopped);
-  }
-
-  // ---------- Home: business types row ----------
-  var car = document.getElementById('typesCar');
-  if (car) {
-    var cb = document.querySelectorAll('[data-car]');
-    var ends = function () { cb[0].disabled = car.scrollLeft < 8; cb[1].disabled = car.scrollLeft > car.scrollWidth - car.clientWidth - 8; };
-    cb.forEach(function (b) { b.addEventListener('click', function () { car.scrollBy({ left: +b.dataset.car * Math.max(300, car.clientWidth * 0.6), behavior: 'smooth' }); }); });
-    car.addEventListener('scroll', ends, { passive: true }); window.addEventListener('resize', ends); ends();
-  }
-
   // ---------- Blog: topic filter and search ----------
   var bGrid = document.getElementById('blogGrid');
   if (bGrid) {

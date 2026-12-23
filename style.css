@@ -873,10 +873,5 @@ footer .btn.f-cta:hover { background: #e3c4a0; }
 .tiles-ind .ph, .ind-tiles .ph { background: #3a3f47; }
 @media (max-width: 960px) { .crumbs a, .toc a { padding: 9px 0; } #clReset, #hcReset { padding: 10px 0; } }
 @media (max-width: 960px) { .sub-btn { align-items: center; } .nav ul#navlist > li.nav-foot > a:not(.btn) { font-family: var(--body); font-size: 17px; letter-spacing: 0; padding: 4px 0; } .nav ul#navlist > li.nav-login > a:not(.btn) { display: flex; gap: 12px; } }
-
-/* Section labels: plain words instead of metallic pills */
-.eyebrow { display: block; background: none; border: 0; box-shadow: none; padding: 0; text-shadow: none; text-transform: none; letter-spacing: 0; font-size: 16px; font-weight: 600; color: var(--accent); margin-bottom: 12px; }
-.eyebrow::before { display: none; }
-.banner .eyebrow, .cta-band .eyebrow, .sp-dark .eyebrow { color: #e3c4a0; }
 @media (max-width: 960px) { .nav .wrap { flex-wrap: nowrap; } }
 @media (max-width: 359px) { .nav .logo img { height: 32px; } .menu-btn { padding-inline: 14px; } }
